@@ -1,0 +1,12 @@
+{
+  "folders": [
+    {
+      "name": "cv-defect-inspector",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "cmake.useCMakePresets": "always",
+    "cmake.configurePreset": "windows-qt-opencv"
+  }
+}

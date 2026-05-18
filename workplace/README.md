@@ -1,0 +1,27 @@
+# cv-defect-inspector Workplace
+
+This folder keeps local demo jobs, runtime profiles, scripts, generated reports,
+and temporary artifacts separate from source code.
+
+```text
+workplace/
+  config/       runtime profiles and local settings
+  jobs/         reproducible demo/evaluation tasks
+  scripts/      PowerShell entry points for common workflows
+  datasets/     notes for local datasets
+  reports/      generated evaluation outputs
+  artifacts/    generated screenshots, annotated images, packages
+```
+
+Generated files under `reports/` and `artifacts/` are ignored by git except for
+the `.gitkeep` placeholders.
+
+## Job Runner
+
+The `run_inspection_job` executable reads JSON job files from `workplace/jobs`.
+
+```powershell
+.\build_vscode\run_inspection_job.exe --job workplace\jobs\sample_inspection.json
+```
+
+This keeps demos reproducible and avoids hard-coded command lines.

@@ -1,0 +1,8 @@
+#pragma once
+
+namespace cvdi {
+
+inline constexpr const char* kProjectVersion = "@PROJECT_VERSION@";
+inline constexpr const char* kGitSha = "@CVDI_GIT_SHA@";
+
+} // namespace cvdi

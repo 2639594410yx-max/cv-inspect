@@ -1,0 +1,12 @@
+{
+  "cmake.generator": "Ninja",
+  "cmake.buildDirectory": "${workspaceFolder}/build_vscode",
+  "cmake.configureArgs": [
+    "-DOpenCV_DIR=D:/code/sln/3rdparty/opencv/4.12.0",
+    "-DQt6_DIR=C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6",
+    "-DCMAKE_BUILD_TYPE=Release"
+  ],
+  "cmake.buildBeforeRun": true,
+  "cmake.ctest.parallelJobs": 4,
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build_vscode/compile_commands.json"
+}

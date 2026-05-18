@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug defect_inspector",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build_vscode/defect_inspector.exe",
+      "args": [
+        "--input",
+        "samples",
+        "--output",
+        "output_debug",
+        "--debug",
+        "--recursive"
+      ],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+        }
+      ],
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "preLaunchTask": "CMake: build"
+    },
+    {
+      "name": "Debug defect_inspector_qml",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build_vscode/defect_inspector_qml.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+        }
+      ],
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "preLaunchTask": "CMake: build"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "sample-evaluation",
+  "images": "samples",
+  "annotations": "evaluation/sample_annotations.csv",
+  "iou": 0.35,
+  "output": "workplace/reports/sample_evaluation.txt"
+}

@@ -1,0 +1,10 @@
+image,type,x,y,w,h
+sample_1.png,scratch,79,124,774,64
+sample_1.png,spot,443,241,75,59
+sample_1.png,edge_chip,0,413,63,75
+sample_2.png,scratch,79,154,773,53
+sample_2.png,spot,443,241,75,59
+sample_2.png,edge_chip,0,413,71,75
+sample_3.png,scratch,79,183,774,41
+sample_3.png,spot,443,241,75,59
+sample_3.png,edge_chip,0,413,79,75

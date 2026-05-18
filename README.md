@@ -1,0 +1,291 @@
+# cv-defect-inspector
+
+A C++17/OpenCV industrial vision toolkit for detecting surface defects such as
+scratches, stains, edge chips, and abnormal high-contrast regions.
+
+![QML Workbench](docs/images/qml-workbench.png)
+
+The project is designed as a resume-ready computer vision project: it includes a
+modular CMake structure, a command-line pipeline, debug visualization, synthetic
+sample generation, annotated output images, and CSV/JSON reports.
+
+## Features
+
+- Single-image and batch directory inspection
+- Defect detection with classic OpenCV image processing
+- Scratch, spot, edge-chip, and unknown anomaly labels
+- Annotated output images with bounding boxes and scores
+- CSV and JSON report generation
+- Debug mode for intermediate pipeline images
+- Recursive directory scanning
+- Processing throughput and defect-type summary
+- Lightweight CTest-based smoke tests
+- Synthetic sample generator for quick demos
+- Qt 6/QML desktop frontend for visual inspection demos
+- CMake presets, QML components, and GitHub Actions CI
+- Evaluation tool for precision, recall, and F1 measurement
+- Workplace job runner for reproducible inspection tasks
+
+## Pipeline
+
+1. Convert input image to grayscale
+2. Apply Gaussian denoising
+3. Estimate local background with a large blur kernel
+4. Compute local contrast using absolute difference
+5. Combine contrast mask with Canny edges
+6. Clean the mask with morphological close/open operations
+7. Extract contours and filter by area and contrast
+8. Compute algorithm features: aspect ratio, fill ratio, circularity, solidity, and edge distance
+9. Classify defects by geometry and edge location
+10. Score defects with contrast, shape, and size signals
+11. Save annotated images and structured reports
+
+## Algorithm Features
+
+Each detected contour is converted into explainable features:
+
+```text
+aspect_ratio   elongated regions, useful for scratches
+fill_ratio     contour area divided by bounding-box area
+circularity    4*pi*area/perimeter^2, useful for spot-like defects
+solidity       contour area divided by convex-hull area
+edge_distance  normalized distance from the closest image edge
+contrast       local intensity difference from the surrounding background
+```
+
+These features are written into both CSV and JSON reports, so detection results
+can be inspected, tuned, and discussed quantitatively.
+
+## Build
+
+Requirements:
+
+- C++17 compiler
+- CMake 3.16+
+- OpenCV 4.x
+- Optional: Qt 6.9+ for the QML desktop frontend
+
+```bash
+cmake -S . -B build -G Ninja -DOpenCV_DIR=D:/code/sln/3rdparty/opencv/4.12.0 -DQt6_DIR=C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6 -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j 8
+```
+
+If OpenCV is installed in a custom location, pass `OpenCV_DIR`:
+
+```bash
+cmake -S . -B build -DOpenCV_DIR=/path/to/opencv
+```
+
+## VS Code
+
+This repository includes `.vscode` settings for CMake + Ninja. Open the project
+folder in VS Code, install the CMake Tools and C/C++ extensions, then use:
+
+```text
+Terminal > Run Task > CMake: build
+Terminal > Run Task > CTest: run
+Terminal > Run Task > Run: inspect samples
+Terminal > Run Task > Run: Qt QML app
+```
+
+The debug profile `Debug defect_inspector` runs the sample inspection pipeline.
+The debug profile `Debug defect_inspector_qml` launches the Qt/QML desktop UI.
+
+## Qt/QML App
+
+Build target:
+
+```bash
+cmake --build build --target defect_inspector_qml -j 8
+```
+
+Run with Qt and OpenCV DLL paths available:
+
+```powershell
+$env:Path='C:\Qt\6.9.1\msvc2022_64\bin;D:\code\sln\3rdparty\opencv\4.12.0\Windows\bin\release;' + $env:Path
+.\build\defect_inspector_qml.exe
+```
+
+The QML frontend lets you open an image, run inspection, view the annotated
+result, and see defect count, throughput, and defect-type summary.
+
+## Quick Start
+
+Generate synthetic inspection samples:
+
+```bash
+./build/generate_sample samples
+```
+
+Run inspection:
+
+```bash
+./build/defect_inspector --input samples --output output --debug --recursive --profile balanced
+```
+
+Outputs:
+
+```text
+output/
+  sample_1_annotated.png
+  sample_2_annotated.png
+  sample_3_annotated.png
+  defects.csv
+  defects.json
+  debug/
+    sample_1_01_gray.png
+    sample_1_02_denoised.png
+    sample_1_03_local_contrast.png
+    sample_1_04_raw_mask.png
+    sample_1_05_clean_mask.png
+```
+
+## CLI
+
+```text
+defect_inspector --input <image-or-dir> --output <dir> [options]
+
+Options:
+  --input <path>         Input image or directory.
+  --output <dir>         Output directory. Default: output
+  --profile <name>       sensitive, balanced, or strict. Default: balanced
+  --min-area <pixels>    Override profile minimum region area.
+  --min-contrast <val>   Override profile minimum local contrast.
+  --recursive            Recursively scan input directories.
+  --debug                Save intermediate images.
+  --help                 Show help.
+```
+
+## Test
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+The current smoke test creates a synthetic image with a scratch, spot, and edge
+chip, verifies the expected defect classes, and checks CSV/JSON report writing.
+
+## Evaluation
+
+Create annotations in CSV format:
+
+```text
+image,type,x,y,w,h
+sample_1.png,scratch,79,124,774,64
+sample_1.png,spot,443,241,75,59
+```
+
+Run:
+
+```bash
+./build/evaluate_defects --images samples --annotations evaluation/sample_annotations.csv --iou 0.35
+```
+
+Metrics include true positives, false positives, false negatives, precision,
+recall, and F1 score.
+
+## CMake Presets
+
+```bash
+cmake --preset windows-qt-opencv
+cmake --build --preset windows-qt-opencv
+ctest --preset windows-qt-opencv
+```
+
+The Windows preset targets the local Qt/OpenCV paths used by the VS Code
+workspace. The GitHub Actions workflow builds with Ubuntu system packages.
+
+## Example Summary
+
+```text
+Summary
+  images: 3
+  defects: 9
+  elapsed_ms: 175
+  throughput: 17.14 images/s
+  edge_chip: 3
+  scratch: 3
+  spot: 3
+```
+
+## Example Report
+
+CSV columns:
+
+```text
+image,width,height,defect_id,type,x,y,w,h,centroid_x,centroid_y,area,contrast,aspect_ratio,fill_ratio,circularity,solidity,edge_distance,score
+```
+
+JSON structure:
+
+```json
+{
+  "images": [
+    {
+      "image": "samples/sample_1.png",
+      "width": 960,
+      "height": 540,
+      "defect_count": 3,
+      "defects": [
+        {
+          "id": 1,
+          "type": "scratch",
+          "bbox": {"x": 80, "y": 128, "w": 770, "h": 56},
+          "score": 0.82
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Project Structure
+
+```text
+cv-defect-inspector/
+  CMakeLists.txt
+  CMakePresets.json
+  include/cvdi/
+    Algorithm/DefectFeatures.hpp
+    DefectInspector.hpp
+    ReportWriter.hpp
+  src/
+    app_qml/
+      InspectionController.cpp
+      InspectionController.hpp
+      main.cpp
+    Algorithm/DefectFeatures.cpp
+    DefectInspector.cpp
+    ReportWriter.cpp
+    main.cpp
+  tools/
+    generate_sample.cpp
+    evaluate_defects.cpp
+    run_inspection_job.cpp
+  evaluation/
+    sample_annotations.csv
+  qml/
+    Main.qml
+    Components/
+  workplace/
+    config/
+    jobs/
+    scripts/
+    reports/
+    artifacts/
+  tests/
+    test_defect_inspector.cpp
+  docs/
+    architecture.md
+    error_handling.md
+    release.md
+    images/
+    resume.md
+```
+
+## Notes
+
+This project intentionally uses explainable classic computer vision techniques
+instead of a deep learning model. That makes the detection behavior easier to
+debug, tune, and discuss in interviews. A future extension could add an ONNX
+classifier for defect type refinement after contour proposals are generated.

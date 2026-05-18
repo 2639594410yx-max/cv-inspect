@@ -1,0 +1,124 @@
+#include "JobConfig.hpp"
+
+#include "cvdi/DefectInspector.hpp"
+#include "cvdi/Logger.hpp"
+#include "cvdi/ReportWriter.hpp"
+
+#include <opencv2/imgcodecs.hpp>
+
+#include <algorithm>
+#include <chrono>
+#include <filesystem>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+namespace {
+
+bool isSupportedImage(const std::filesystem::path& path) {
+    std::string ext = path.extension().string();
+    std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char ch) {
+        return static_cast<char>(std::tolower(ch));
+    });
+    return ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".bmp" ||
+           ext == ".tif" || ext == ".tiff";
+}
+
+std::vector<std::filesystem::path> collectImages(const std::filesystem::path& input, bool recursive) {
+    std::vector<std::filesystem::path> images;
+    if (std::filesystem::is_regular_file(input)) {
+        images.push_back(input);
+        return images;
+    }
+
+    if (recursive) {
+        for (const auto& entry : std::filesystem::recursive_directory_iterator(input)) {
+            if (entry.is_regular_file() && isSupportedImage(entry.path())) {
+                images.push_back(entry.path());
+            }
+        }
+    } else {
+        for (const auto& entry : std::filesystem::directory_iterator(input)) {
+            if (entry.is_regular_file() && isSupportedImage(entry.path())) {
+                images.push_back(entry.path());
+            }
+        }
+    }
+    std::sort(images.begin(), images.end());
+    return images;
+}
+
+void applyProfile(cvdi::InspectorConfig& config, const std::string& profile) {
+    if (profile == "sensitive") {
+        config.minArea = 22.0;
+        config.minContrast = 8.0;
+        config.blurKernel = 3;
+        config.backgroundKernel = 35;
+    } else if (profile == "strict") {
+        config.minArea = 85.0;
+        config.minContrast = 20.0;
+        config.blurKernel = 5;
+        config.backgroundKernel = 51;
+    }
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        if (argc < 3 || std::string(argv[1]) != "--job") {
+            throw std::runtime_error("Usage: run_inspection_job --job <job.json>");
+        }
+
+        SimpleJsonConfig job(argv[2]);
+        const std::filesystem::path input = job.stringValue("input", "samples");
+        const std::filesystem::path output = job.stringValue("output", "workplace/artifacts/job_output");
+        const std::string profile = job.stringValue("profile", "balanced");
+        const bool recursive = job.boolValue("recursive", true);
+        const bool debug = job.boolValue("debug", false);
+        cvdi::Logger logger("workplace/reports/run_inspection_job.log");
+
+        std::filesystem::create_directories(output);
+        logger.info("Starting inspection job: " + job.stringValue("name", "inspection-job"));
+
+        cvdi::InspectorConfig config;
+        applyProfile(config, profile);
+        config.debug = debug;
+        config.debugDir = output / "debug";
+
+        cvdi::DefectInspector inspector(config);
+        std::vector<cvdi::InspectionResult> results;
+        const auto started = std::chrono::steady_clock::now();
+
+        for (const auto& image : collectImages(input, recursive)) {
+            logger.info("Inspecting " + image.string());
+            auto result = inspector.inspectFile(image);
+            const auto annotated = output / (image.stem().string() + "_annotated.png");
+            cv::imwrite(annotated.string(), result.annotatedImage);
+            results.push_back(std::move(result));
+        }
+
+        cvdi::ReportWriter::writeCsv(output / "defects.csv", results);
+        cvdi::ReportWriter::writeJson(output / "defects.json", results);
+        logger.info("Reports written to " + output.string());
+
+        const auto finished = std::chrono::steady_clock::now();
+        const auto elapsedMs = std::chrono::duration_cast<std::chrono::milliseconds>(finished - started).count();
+        std::size_t defects = 0;
+        for (const auto& result : results) {
+            defects += result.defects.size();
+        }
+
+        std::cout << "job=" << job.stringValue("name", "inspection-job") << '\n'
+                  << "profile=" << profile << '\n'
+                  << "images=" << results.size() << '\n'
+                  << "defects=" << defects << '\n'
+                  << "elapsed_ms=" << elapsedMs << '\n'
+                  << "output=" << output.string() << '\n';
+        return 0;
+    } catch (const std::exception& ex) {
+        cvdi::Logger logger("workplace/reports/run_inspection_job.log");
+        logger.error(ex.what());
+        return 1;
+    }
+}

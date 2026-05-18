@@ -1,0 +1,8 @@
+{
+  "name": "sample-inspection",
+  "input": "samples",
+  "output": "workplace/artifacts/sample_inspection",
+  "profile": "balanced",
+  "debug": true,
+  "recursive": true
+}

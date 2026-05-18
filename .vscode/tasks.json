@@ -1,0 +1,143 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        ".",
+        "-B",
+        "build_vscode",
+        "-G",
+        "Ninja",
+        "-DOpenCV_DIR=D:/code/sln/3rdparty/opencv/4.12.0",
+        "-DQt6_DIR=C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: build",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build_vscode",
+        "-j",
+        "8"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "dependsOn": "CMake: configure",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "CTest: run",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build_vscode",
+        "--output-on-failure"
+      ],
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run: Qt QML app",
+      "type": "shell",
+      "command": ".\\build_vscode\\defect_inspector_qml.exe",
+      "options": {
+        "env": {
+          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+        }
+      },
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Deploy: Qt QML app",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build_vscode",
+        "--target",
+        "deploy_defect_inspector_qml"
+      ],
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run: generate samples",
+      "type": "shell",
+      "command": ".\\build_vscode\\generate_sample.exe",
+      "args": [
+        "samples"
+      ],
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run: inspect samples",
+      "type": "shell",
+      "command": ".\\build_vscode\\defect_inspector.exe",
+      "args": [
+        "--input",
+        "samples",
+        "--output",
+        "output_vscode",
+        "--debug",
+        "--recursive"
+      ],
+      "options": {
+        "env": {
+          "PATH": "D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+        }
+      },
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run: evaluate samples",
+      "type": "shell",
+      "command": ".\\build_vscode\\evaluate_defects.exe",
+      "args": [
+        "--images",
+        "samples",
+        "--annotations",
+        "evaluation\\sample_annotations.csv",
+        "--iou",
+        "0.35"
+      ],
+      "options": {
+        "env": {
+          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+        }
+      },
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run: workplace inspection job",
+      "type": "shell",
+      "command": ".\\build_vscode\\run_inspection_job.exe",
+      "args": [
+        "--job",
+        "workplace\\jobs\\sample_inspection.json"
+      ],
+      "options": {
+        "env": {
+          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+        }
+      },
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    }
+  ]
+}

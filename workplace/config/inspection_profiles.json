@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "sensitive": {
+      "min_area": 22,
+      "min_contrast": 8,
+      "description": "Catches smaller and weaker defects with higher false-positive risk."
+    },
+    "balanced": {
+      "min_area": 40,
+      "min_contrast": 12,
+      "description": "Default profile for demos and general inspection."
+    },
+    "strict": {
+      "min_area": 85,
+      "min_contrast": 20,
+      "description": "Filters weaker regions for conservative inspection."
+    }
+  }
+}

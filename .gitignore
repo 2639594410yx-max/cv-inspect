@@ -1,0 +1,36 @@
+# Build outputs
+build/
+build_*/
+out/
+output/
+output_*/
+deploy/
+dist/
+.cache/
+
+# Runtime artifacts
+workplace/artifacts/*
+workplace/reports/*
+!workplace/artifacts/.gitkeep
+!workplace/reports/.gitkeep
+
+# Binaries and generated files
+*.exe
+*.dll
+*.obj
+*.o
+*.log
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.zip
+*.7z
+compile_commands.json
+
+# IDE
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json

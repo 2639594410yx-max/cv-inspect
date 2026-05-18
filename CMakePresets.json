@@ -1,0 +1,43 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "ninja-release",
+      "displayName": "Ninja Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build_release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "windows-qt-opencv",
+      "displayName": "Windows Qt 6.9 + OpenCV",
+      "inherits": "ninja-release",
+      "binaryDir": "${sourceDir}/build_vscode",
+      "cacheVariables": {
+        "OpenCV_DIR": "D:/code/sln/3rdparty/opencv/4.12.0",
+        "Qt6_DIR": "C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6"
+      },
+      "environment": {
+        "PATH": "C:/Qt/6.9.1/msvc2022_64/bin;D:/code/sln/3rdparty/opencv/4.12.0/Windows/bin/release;$penv{PATH}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-qt-opencv",
+      "configurePreset": "windows-qt-opencv",
+      "jobs": 8
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-qt-opencv",
+      "configurePreset": "windows-qt-opencv",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
