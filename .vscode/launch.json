@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "Debug defect_inspector",
-      "type": "cppdbg",
+      "type": "cppvsdbg",
       "request": "launch",
       "program": "${workspaceFolder}/build/vs2022-windows-debug/defect_inspector.exe",
       "args": [
@@ -21,13 +21,11 @@
           "value": "D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
         }
       ],
-      "MIMode": "gdb",
-      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
       "preLaunchTask": "CMake: build"
     },
     {
       "name": "Debug defect_inspector_qml",
-      "type": "cppdbg",
+      "type": "cppvsdbg",
       "request": "launch",
       "program": "${workspaceFolder}/build/vs2022-windows-debug/defect_inspector_qml.exe",
       "args": [],
@@ -38,8 +36,6 @@
           "value": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
         }
       ],
-      "MIMode": "gdb",
-      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
       "preLaunchTask": "CMake: build"
     }
   ]
