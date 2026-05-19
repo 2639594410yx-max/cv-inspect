@@ -332,22 +332,13 @@ ApplicationWindow {
                                 visible: inspectionController.outputPath.length > 0
                             }
 
-                            Column {
+                            EmptyState {
                                 anchors.centerIn: parent
-                                spacing: 8
                                 visible: inspectionController.outputPath.length === 0
-                                Label {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    text: "Inspection preview"
-                                    color: "#e5e7eb"
-                                    font.pixelSize: 22
-                                    font.bold: true
-                                }
-                                Label {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    text: "Select an image to generate annotated results"
-                                    color: "#9ca3af"
-                                }
+                                mark: "CV"
+                                title: "Inspection preview"
+                                detail: "Select an image to generate annotated results."
+                                accent: theme.cyan
                             }
                         }
                     }
