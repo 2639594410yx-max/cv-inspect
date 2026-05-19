@@ -13,6 +13,7 @@ class InspectionController : public QObject {
     Q_PROPERTY(QString outputPath READ outputPath NOTIFY outputPathChanged)
     Q_PROPERTY(QString profile READ profile WRITE setProfile NOTIFY profileChanged)
     Q_PROPERTY(QString status READ status NOTIFY statusChanged)
+    Q_PROPERTY(QString buildInfo READ buildInfo CONSTANT)
     Q_PROPERTY(int defectCount READ defectCount NOTIFY resultChanged)
     Q_PROPERTY(double throughput READ throughput NOTIFY resultChanged)
     Q_PROPERTY(QStringList defectRows READ defectRows NOTIFY resultChanged)
@@ -28,6 +29,7 @@ public:
     QString profile() const;
     void setProfile(const QString& profile);
     QString status() const;
+    QString buildInfo() const;
     int defectCount() const;
     double throughput() const;
     QStringList defectRows() const;

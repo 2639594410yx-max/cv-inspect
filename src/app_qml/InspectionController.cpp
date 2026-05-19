@@ -2,6 +2,7 @@
 
 #include "cvdi/Profile.hpp"
 #include "cvdi/ReportWriter.hpp"
+#include "cvdi/Version.hpp"
 
 #include <opencv2/imgcodecs.hpp>
 
@@ -47,6 +48,10 @@ void InspectionController::setProfile(const QString& profile) {
 
 QString InspectionController::status() const {
     return status_;
+}
+
+QString InspectionController::buildInfo() const {
+    return QString("v%1 @ %2").arg(cvdi::kProjectVersion, cvdi::kGitSha);
 }
 
 int InspectionController::defectCount() const {

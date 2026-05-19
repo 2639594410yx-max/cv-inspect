@@ -44,7 +44,7 @@ ApplicationWindow {
 
                 Label {
                     Layout.alignment: Qt.AlignHCenter
-                    text: "0.1"
+                    text: inspectionController.buildInfo
                     color: theme.ghost
                     font.pixelSize: 11
                 }
