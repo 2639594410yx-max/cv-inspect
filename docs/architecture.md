@@ -22,7 +22,10 @@ defect_inspector_qml
   InspectionController     C++ ViewModel exposed to QML
 
 qml/Components
-  reusable AppPanel, MetricTile, RailItem, PrimaryButton, DefectCard
+  AppTheme          shared color and workbench tokens
+  WorkbenchHeader   reusable top command/status bar
+  EmptyState        polished no-data and waiting states
+  AppPanel, MetricTile, RailItem, PrimaryButton, DefectCard
 ```
 
 The core library has no Qt dependency. The Qt app depends on the core library
@@ -62,10 +65,22 @@ workplace/jobs/*.json
   -> workplace/reports/run_inspection_job.log
 ```
 
+## QML Design System
+
+```text
+AppTheme
+  -> Main.qml
+  -> WorkbenchHeader / EmptyState / cards / pipeline steps
+```
+
+The desktop UI uses a small component system instead of page-local styling.
+`Main.qml` owns layout composition, while component files own visual behavior
+for panels, buttons, status pills, empty states, and repeated result rows.
+
 ## Why This Shape
 
 - The algorithm layer is testable without launching a GUI.
 - The CLI and QML app share the same inspection core.
 - Built-in profiles live in one core module, so desktop and batch runs use identical thresholds.
-- QML stays focused on layout and presentation.
+- QML stays focused on layout composition instead of duplicated styling.
 - Reports contain explainable features that can be discussed in interviews.
