@@ -334,10 +334,18 @@ ApplicationWindow {
 
                             EmptyState {
                                 anchors.centerIn: parent
-                                visible: inspectionController.outputPath.length === 0
+                                visible: inspectionController.outputPath.length === 0 && !inspectionController.busy
                                 mark: "CV"
                                 title: "Inspection preview"
                                 detail: "Select an image to generate annotated results."
+                                accent: theme.cyan
+                            }
+
+                            BusyOverlay {
+                                anchors.fill: parent
+                                visible: inspectionController.busy
+                                title: "Inspection running"
+                                detail: "OpenCV segmentation and report generation are running in the background."
                                 accent: theme.cyan
                             }
                         }

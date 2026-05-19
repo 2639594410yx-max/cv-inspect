@@ -32,6 +32,11 @@ class InspectionController : public QObject {
 
 public:
     explicit InspectionController(QObject* parent = nullptr);
+    ~InspectionController() override {
+        if (inspectionWatcher_.isRunning()) {
+            inspectionWatcher_.waitForFinished();
+        }
+    }
 
     QString inputPath() const;
     void setInputPath(const QString& path);

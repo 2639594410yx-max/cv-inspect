@@ -3,6 +3,7 @@ singleton AppTheme 1.0 AppTheme.qml
 AppPanel 1.0 AppPanel.qml
 WorkbenchHeader 1.0 WorkbenchHeader.qml
 EmptyState 1.0 EmptyState.qml
+BusyOverlay 1.0 BusyOverlay.qml
 PrimaryButton 1.0 PrimaryButton.qml
 MetricTile 1.0 MetricTile.qml
 RailItem 1.0 RailItem.qml
