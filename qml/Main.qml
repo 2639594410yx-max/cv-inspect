@@ -6,10 +6,10 @@ import "Components"
 
 ApplicationWindow {
     id: window
-    width: 1280
-    height: 820
-    minimumWidth: 1100
-    minimumHeight: 700
+    width: 1440
+    height: 900
+    minimumWidth: 1180
+    minimumHeight: 760
     visible: true
     title: "CV Inspect"
     color: AppTheme.background
@@ -99,162 +99,172 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 Layout.margins: 18
                 spacing: 18
+                clip: true
 
-                ColumnLayout {
-                    Layout.preferredWidth: 380
+                ScrollView {
+                    Layout.minimumWidth: 392
+                    Layout.preferredWidth: 392
+                    Layout.maximumWidth: 392
                     Layout.fillHeight: true
-                    spacing: 14
+                    clip: true
+                    ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
 
-                    AppPanel {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 168
-                        panelColor: theme.panel
-                        borderColor: theme.line
+                    ColumnLayout {
+                        width: parent.width
+                        spacing: 14
 
-                        ColumnLayout {
-                            anchors.fill: parent
-                            anchors.margins: 16
-                            spacing: 10
+                        AppPanel {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 168
+                            panelColor: theme.panel
+                            borderColor: theme.line
 
-                            Label {
-                                text: "Input"
-                                color: theme.ink
-                                font.pixelSize: 16
-                                font.bold: true
-                            }
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 16
+                                spacing: 10
 
-                            ComboBox {
-                                model: ["sensitive", "balanced", "strict"]
-                                currentIndex: model.indexOf(inspectionController.profile)
-                                Layout.fillWidth: true
-                                onActivated: inspectionController.profile = currentText
-                            }
+                                Label {
+                                    text: "Input"
+                                    color: theme.ink
+                                    font.pixelSize: 16
+                                    font.bold: true
+                                }
 
-                            Label {
-                                text: inspectionController.inputPath.length > 0
-                                      ? inspectionController.inputPath
-                                      : "No image selected"
-                                color: theme.muted
-                                wrapMode: Text.WrapAnywhere
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                            }
-                        }
-                    }
+                                ComboBox {
+                                    model: ["sensitive", "balanced", "strict"]
+                                    currentIndex: model.indexOf(inspectionController.profile)
+                                    Layout.fillWidth: true
+                                    onActivated: inspectionController.profile = currentText
+                                }
 
-                    AppPanel {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 250
-                        panelColor: theme.panel
-                        borderColor: theme.line
-
-                        ColumnLayout {
-                            anchors.fill: parent
-                            anchors.margins: 16
-                            spacing: 10
-
-                            Label {
-                                text: "Inspection Pipeline"
-                                color: theme.ink
-                                font.pixelSize: 16
-                                font.bold: true
-                            }
-
-                            StageStep {
-                                step: 1
-                                title: "Normalize"
-                                detail: "gray conversion, denoise, background estimate"
-                                accent: theme.cyan
-                                ink: theme.ink
-                                muted: theme.muted
-                            }
-
-                            StageStep {
-                                step: 2
-                                title: "Segment"
-                                detail: "contrast mask, edge fusion, morphology cleanup"
-                                accent: theme.blue
-                                ink: theme.ink
-                                muted: theme.muted
-                            }
-
-                            StageStep {
-                                step: 3
-                                title: "Explain"
-                                detail: "shape features, scoring, CSV/JSON reports"
-                                accent: theme.green
-                                ink: theme.ink
-                                muted: theme.muted
-                            }
-                        }
-                    }
-
-                    MetricTile {
-                        title: "DEFECT COUNT"
-                        value: inspectionController.defectCount.toString()
-                        detail: inspectionController.defectSummary()
-                        accent: inspectionController.defectCount > 0 ? theme.red : theme.green
-                        ink: theme.ink
-                        muted: theme.muted
-                    }
-
-                    MetricTile {
-                        title: "PROCESS THROUGHPUT"
-                        value: inspectionController.throughput.toFixed(2)
-                        detail: "images per second"
-                        accent: theme.green
-                        ink: theme.ink
-                        muted: theme.muted
-                    }
-
-                    AppPanel {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        panelColor: theme.panel
-                        borderColor: theme.line
-
-                        ColumnLayout {
-                            anchors.fill: parent
-                            anchors.margins: 16
-                            spacing: 10
-
-                            Label {
-                                text: "Defect Details"
-                                color: theme.ink
-                                font.pixelSize: 16
-                                font.bold: true
-                            }
-
-                            ScrollView {
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                                clip: true
-
-                                ListView {
-                                    model: inspectionController.defectRows
-                                    spacing: 8
-                                    delegate: DefectCard {
-                                        rowText: modelData
-                                        ink: theme.ink
-                                        amber: theme.amber
-                                        red: theme.red
-                                        cyan: theme.cyan
-                                        blue: theme.blue
-                                    }
+                                Label {
+                                    text: inspectionController.inputPath.length > 0
+                                          ? inspectionController.inputPath
+                                          : "No image selected"
+                                    color: theme.muted
+                                    wrapMode: Text.WrapAnywhere
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
                                 }
                             }
+                        }
 
-                            Label {
-                                text: inspectionController.status
-                                color: inspectionController.busy ? theme.blue : theme.muted
-                                wrapMode: Text.WordWrap
-                                Layout.fillWidth: true
+                        AppPanel {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 250
+                            panelColor: theme.panel
+                            borderColor: theme.line
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 16
+                                spacing: 10
+
+                                Label {
+                                    text: "Inspection Pipeline"
+                                    color: theme.ink
+                                    font.pixelSize: 16
+                                    font.bold: true
+                                }
+
+                                StageStep {
+                                    step: 1
+                                    title: "Normalize"
+                                    detail: "gray conversion, denoise, background estimate"
+                                    accent: theme.cyan
+                                    ink: theme.ink
+                                    muted: theme.muted
+                                }
+
+                                StageStep {
+                                    step: 2
+                                    title: "Segment"
+                                    detail: "contrast mask, edge fusion, morphology cleanup"
+                                    accent: theme.blue
+                                    ink: theme.ink
+                                    muted: theme.muted
+                                }
+
+                                StageStep {
+                                    step: 3
+                                    title: "Explain"
+                                    detail: "shape features, scoring, CSV/JSON reports"
+                                    accent: theme.green
+                                    ink: theme.ink
+                                    muted: theme.muted
+                                }
+                            }
+                        }
+
+                        MetricTile {
+                            title: "DEFECT COUNT"
+                            value: inspectionController.defectCount.toString()
+                            detail: inspectionController.defectSummary()
+                            accent: inspectionController.defectCount > 0 ? theme.red : theme.green
+                            ink: theme.ink
+                            muted: theme.muted
+                        }
+
+                        MetricTile {
+                            title: "PROCESS THROUGHPUT"
+                            value: inspectionController.throughput.toFixed(2)
+                            detail: "images per second"
+                            accent: theme.green
+                            ink: theme.ink
+                            muted: theme.muted
+                        }
+
+                        AppPanel {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 260
+                            panelColor: theme.panel
+                            borderColor: theme.line
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 16
+                                spacing: 10
+
+                                Label {
+                                    text: "Defect Details"
+                                    color: theme.ink
+                                    font.pixelSize: 16
+                                    font.bold: true
+                                }
+
+                                ScrollView {
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    clip: true
+
+                                    ListView {
+                                        model: inspectionController.defectRows
+                                        spacing: 8
+                                        delegate: DefectCard {
+                                            rowText: modelData
+                                            ink: theme.ink
+                                            amber: theme.amber
+                                            red: theme.red
+                                            cyan: theme.cyan
+                                            blue: theme.blue
+                                        }
+                                    }
+                                }
+
+                                Label {
+                                    text: inspectionController.status
+                                    color: inspectionController.busy ? theme.blue : theme.muted
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
                             }
                         }
                     }
                 }
 
                 AppPanel {
+                    Layout.minimumWidth: 620
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     panelColor: theme.panel
