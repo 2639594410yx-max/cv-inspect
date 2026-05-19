@@ -2,11 +2,16 @@
   "version": 6,
   "configurePresets": [
     {
-      "name": "windows-base",
+      "name": "vs2022-base",
       "hidden": true,
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/${presetName}",
+      "binaryDir": "${sourceDir}/build/vs2022-${presetName}",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
       "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "cl",
         "OpenCV_DIR": "D:/code/sln/3rdparty/opencv/4.12.0",
         "Qt6_DIR": "C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6"
       },
@@ -16,16 +21,16 @@
     },
     {
       "name": "windows-debug",
-      "displayName": "Windows Qt/OpenCV Debug Symbols",
-      "inherits": "windows-base",
+      "displayName": "VS2022 x64 Ninja Debug Symbols",
+      "inherits": "vs2022-base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo"
       }
     },
     {
       "name": "windows-release",
-      "displayName": "Windows Qt/OpenCV Release",
-      "inherits": "windows-base",
+      "displayName": "VS2022 x64 Ninja Release",
+      "inherits": "vs2022-base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }

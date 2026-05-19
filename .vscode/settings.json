@@ -6,5 +6,5 @@
   "cmake.workflowPreset": "windows-debug",
   "cmake.buildBeforeRun": true,
   "cmake.ctest.parallelJobs": 4,
-  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/windows-debug/compile_commands.json"
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/vs2022-windows-debug/compile_commands.json"
 }

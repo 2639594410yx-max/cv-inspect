@@ -42,7 +42,7 @@
     {
       "label": "Run: Qt QML app",
       "type": "shell",
-      "command": ".\\build\\windows-debug\\defect_inspector_qml.exe",
+      "command": ".\\build\\vs2022-windows-debug\\defect_inspector_qml.exe",
       "options": {
         "env": {
           "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
@@ -68,7 +68,7 @@
     {
       "label": "Run: generate samples",
       "type": "shell",
-      "command": ".\\build\\windows-debug\\generate_sample.exe",
+      "command": ".\\build\\vs2022-windows-debug\\generate_sample.exe",
       "args": [
         "samples"
       ],
@@ -78,7 +78,7 @@
     {
       "label": "Run: inspect samples",
       "type": "shell",
-      "command": ".\\build\\windows-debug\\defect_inspector.exe",
+      "command": ".\\build\\vs2022-windows-debug\\defect_inspector.exe",
       "args": [
         "--input",
         "samples",
@@ -98,7 +98,7 @@
     {
       "label": "Run: evaluate samples",
       "type": "shell",
-      "command": ".\\build\\windows-debug\\evaluate_defects.exe",
+      "command": ".\\build\\vs2022-windows-debug\\evaluate_defects.exe",
       "args": [
         "--images",
         "samples",
@@ -118,7 +118,7 @@
     {
       "label": "Run: workplace inspection job",
       "type": "shell",
-      "command": ".\\build\\windows-debug\\run_inspection_job.exe",
+      "command": ".\\build\\vs2022-windows-debug\\run_inspection_job.exe",
       "args": [
         "--job",
         "workplace\\jobs\\sample_inspection.json"

@@ -89,9 +89,10 @@ Run CPack
 Run Workflow
 ```
 
-The default VS Code preset is `windows-debug`, which uses `RelWithDebInfo` so it
-can debug project code while linking the available OpenCV release binaries. Use
-`windows-release` when preparing a package or demo build.
+The default VS Code preset is `windows-debug`, using the VS2022 x64 MSVC toolchain
+with Ninja. It uses `RelWithDebInfo` so it can debug project code while linking
+the available OpenCV release binaries. Use `windows-release` when preparing a
+package or demo build.
 
 The debug profile `Debug defect_inspector` runs the sample inspection pipeline.
 The debug profile `Debug defect_inspector_qml` launches the Qt/QML desktop UI.
@@ -206,9 +207,10 @@ cpack --preset windows-debug
 ```
 
 The Windows presets target the local Qt/OpenCV paths used by the VS Code
-workspace. `windows-debug` is optimized for day-to-day CMake Tools use, while
-`windows-release` is intended for publishable builds. The GitHub Actions
-workflow builds with Ubuntu system packages.
+workspace and expect the Visual Studio 2022 x64 kit. `windows-debug` is optimized
+for day-to-day CMake Tools use, while `windows-release` is intended for
+publishable builds. The GitHub Actions workflow builds with Ubuntu system
+packages.
 
 ## Example Summary
 

@@ -5,7 +5,7 @@
       "name": "Debug defect_inspector",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/build/windows-debug/defect_inspector.exe",
+      "program": "${workspaceFolder}/build/vs2022-windows-debug/defect_inspector.exe",
       "args": [
         "--input",
         "samples",
@@ -29,7 +29,7 @@
       "name": "Debug defect_inspector_qml",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/build/windows-debug/defect_inspector_qml.exe",
+      "program": "${workspaceFolder}/build/vs2022-windows-debug/defect_inspector_qml.exe",
       "args": [],
       "cwd": "${workspaceFolder}",
       "environment": [
