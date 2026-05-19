@@ -2,19 +2,10 @@
   "version": 6,
   "configurePresets": [
     {
-      "name": "ninja-release",
-      "displayName": "Ninja Release",
+      "name": "windows-base",
+      "hidden": true,
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build_release",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
-      }
-    },
-    {
-      "name": "windows-qt-opencv",
-      "displayName": "Windows Qt 6.9 + OpenCV",
-      "inherits": "ninja-release",
-      "binaryDir": "${sourceDir}/build_vscode",
+      "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "OpenCV_DIR": "D:/code/sln/3rdparty/opencv/4.12.0",
         "Qt6_DIR": "C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6"
@@ -22,22 +13,110 @@
       "environment": {
         "PATH": "C:/Qt/6.9.1/msvc2022_64/bin;D:/code/sln/3rdparty/opencv/4.12.0/Windows/bin/release;$penv{PATH}"
       }
+    },
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Qt/OpenCV Debug Symbols",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Qt/OpenCV Release",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     }
   ],
   "buildPresets": [
     {
-      "name": "windows-qt-opencv",
-      "configurePreset": "windows-qt-opencv",
+      "name": "windows-debug",
+      "displayName": "Build Debug",
+      "configurePreset": "windows-debug",
+      "jobs": 8
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Build Release",
+      "configurePreset": "windows-release",
       "jobs": 8
     }
   ],
   "testPresets": [
     {
-      "name": "windows-qt-opencv",
-      "configurePreset": "windows-qt-opencv",
+      "name": "windows-debug",
+      "displayName": "Test Debug",
+      "configurePreset": "windows-debug",
       "output": {
         "outputOnFailure": true
       }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Test Release",
+      "configurePreset": "windows-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ],
+  "packagePresets": [
+    {
+      "name": "windows-debug",
+      "displayName": "Package Debug",
+      "configurePreset": "windows-debug",
+      "generators": [
+        "ZIP"
+      ]
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Package Release",
+      "configurePreset": "windows-release",
+      "generators": [
+        "ZIP"
+      ]
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "windows-debug",
+      "displayName": "Configure, build, test Debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-debug"
+        },
+        {
+          "type": "build",
+          "name": "windows-debug"
+        },
+        {
+          "type": "test",
+          "name": "windows-debug"
+        }
+      ]
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Configure, build, test Release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-release"
+        },
+        {
+          "type": "build",
+          "name": "windows-release"
+        },
+        {
+          "type": "test",
+          "name": "windows-release"
+        }
+      ]
     }
   ]
 }

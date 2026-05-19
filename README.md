@@ -82,11 +82,16 @@ This repository includes `.vscode` settings for CMake + Ninja. Open the project
 folder in VS Code, install the CMake Tools and C/C++ extensions, then use:
 
 ```text
-Terminal > Run Task > CMake: build
-Terminal > Run Task > CTest: run
-Terminal > Run Task > Run: inspect samples
-Terminal > Run Task > Run: Qt QML app
+CMake preset: windows-debug
+Build target: all
+Run CTest
+Run CPack
+Run Workflow
 ```
+
+The default VS Code preset is `windows-debug`, which uses `RelWithDebInfo` so it
+can debug project code while linking the available OpenCV release binaries. Use
+`windows-release` when preparing a package or demo build.
 
 The debug profile `Debug defect_inspector` runs the sample inspection pipeline.
 The debug profile `Debug defect_inspector_qml` launches the Qt/QML desktop UI.
@@ -194,13 +199,16 @@ recall, and F1 score.
 ## CMake Presets
 
 ```bash
-cmake --preset windows-qt-opencv
-cmake --build --preset windows-qt-opencv
-ctest --preset windows-qt-opencv
+cmake --preset windows-debug
+cmake --build --preset windows-debug
+ctest --preset windows-debug
+cpack --preset windows-debug
 ```
 
-The Windows preset targets the local Qt/OpenCV paths used by the VS Code
-workspace. The GitHub Actions workflow builds with Ubuntu system packages.
+The Windows presets target the local Qt/OpenCV paths used by the VS Code
+workspace. `windows-debug` is optimized for day-to-day CMake Tools use, while
+`windows-release` is intended for publishable builds. The GitHub Actions
+workflow builds with Ubuntu system packages.
 
 ## Example Summary
 

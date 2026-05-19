@@ -95,12 +95,38 @@ else()
     message(STATUS "Qt6 Quick/Qml not found, skipping defect_inspector_qml")
 endif()
 
+install(TARGETS
+    defect_inspector
+    generate_sample
+    evaluate_defects
+    run_inspection_job
+    RUNTIME DESTINATION bin
+)
+if(TARGET defect_inspector_qml)
+    install(TARGETS defect_inspector_qml RUNTIME DESTINATION bin)
+endif()
+install(DIRECTORY samples workplace docs DESTINATION .)
+install(FILES README.md LICENSE DESTINATION .)
+
+set(CPACK_PACKAGE_NAME "cv-inspect")
+set(CPACK_PACKAGE_VENDOR "cv-inspect")
+set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
+set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${PROJECT_VERSION}-${CMAKE_SYSTEM_NAME}")
+set(CPACK_GENERATOR "ZIP")
+include(CPack)
+
 enable_testing()
 add_test(NAME cvdi_tests COMMAND cvdi_tests)
 add_test(NAME cvdi_cli_doctor COMMAND defect_inspector --doctor)
 set_tests_properties(cvdi_cli_doctor PROPERTIES
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
 )
+if(WIN32)
+    set_tests_properties(cvdi_tests cvdi_cli_doctor PROPERTIES
+        ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:D:/code/sln/3rdparty/opencv/4.12.0/Windows/bin/release"
+    )
+endif()
 
 if (MSVC)
     target_compile_options(cvdi_core PRIVATE /W4)
