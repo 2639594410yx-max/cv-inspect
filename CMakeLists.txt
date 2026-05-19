@@ -90,6 +90,7 @@ if(Qt6_FOUND)
             qml/Main.qml
             qml/Components/AppTheme.qml
             qml/Components/AppPanel.qml
+            qml/Components/WorkbenchHeader.qml
             qml/Components/PrimaryButton.qml
             qml/Components/MetricTile.qml
             qml/Components/RailItem.qml

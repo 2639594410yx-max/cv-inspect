@@ -56,60 +56,41 @@ ApplicationWindow {
             Layout.fillHeight: true
             spacing: 0
 
-            Rectangle {
+            WorkbenchHeader {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 84
-                color: theme.panel
-                border.color: theme.line
+                heading: "Industrial Defect Inspection Workbench"
+                subheading: "OpenCV morphology + contour features + explainable scoring"
+                panelColor: theme.panel
+                borderColor: theme.line
+                ink: theme.ink
+                muted: theme.muted
 
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 22
-                    anchors.rightMargin: 22
-                    spacing: 14
+                StatusPill {
+                    label: "PROFILE"
+                    value: inspectionController.profile
+                    accent: theme.cyan
+                    ink: theme.ink
+                }
 
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: 2
-                        Label {
-                            text: "Industrial Defect Inspection Workbench"
-                            color: theme.ink
-                            font.pixelSize: 20
-                            font.bold: true
-                        }
-                        Label {
-                            text: "OpenCV morphology + contour features + explainable scoring"
-                            color: theme.muted
-                            font.pixelSize: 12
-                        }
-                    }
+                StatusPill {
+                    label: "STATE"
+                    value: inspectionController.busy ? "running" : "ready"
+                    accent: inspectionController.busy ? theme.amber : theme.green
+                    ink: theme.ink
+                }
 
-                    StatusPill {
-                        label: "PROFILE"
-                        value: inspectionController.profile
-                        accent: theme.cyan
-                        ink: theme.ink
-                    }
+                PrimaryButton {
+                    text: "Open Image"
+                    accent: theme.cyan
+                    onClicked: imageDialog.open()
+                }
 
-                    StatusPill {
-                        label: "STATE"
-                        value: inspectionController.busy ? "running" : "ready"
-                        accent: inspectionController.busy ? theme.amber : theme.green
-                        ink: theme.ink
-                    }
-
-                    PrimaryButton {
-                        text: "Open Image"
-                        accent: theme.cyan
-                        onClicked: imageDialog.open()
-                    }
-
-                    PrimaryButton {
-                        text: "Run Inspection"
-                        enabled: inspectionController.inputPath.length > 0 && !inspectionController.busy
-                        accent: theme.blue
-                        onClicked: inspectionController.inspect()
-                    }
+                PrimaryButton {
+                    text: "Run Inspection"
+                    enabled: inspectionController.inputPath.length > 0 && !inspectionController.busy
+                    accent: theme.blue
+                    onClicked: inspectionController.inspect()
                 }
             }
 
