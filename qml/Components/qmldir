@@ -4,3 +4,5 @@ PrimaryButton 1.0 PrimaryButton.qml
 MetricTile 1.0 MetricTile.qml
 RailItem 1.0 RailItem.qml
 DefectCard 1.0 DefectCard.qml
+StageStep 1.0 StageStep.qml
+StatusPill 1.0 StatusPill.qml

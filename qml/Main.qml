@@ -71,7 +71,7 @@ ApplicationWindow {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 72
+                Layout.preferredHeight: 84
                 color: "#ffffff"
                 border.color: theme.line
 
@@ -97,6 +97,20 @@ ApplicationWindow {
                         }
                     }
 
+                    StatusPill {
+                        label: "PROFILE"
+                        value: inspectionController.profile
+                        accent: theme.cyan
+                        ink: theme.ink
+                    }
+
+                    StatusPill {
+                        label: "STATE"
+                        value: inspectionController.busy ? "running" : "ready"
+                        accent: inspectionController.busy ? theme.amber : theme.green
+                        ink: theme.ink
+                    }
+
                     PrimaryButton {
                         text: "Open Image"
                         accent: theme.cyan
@@ -119,13 +133,13 @@ ApplicationWindow {
                 spacing: 18
 
                 ColumnLayout {
-                    Layout.preferredWidth: 360
+                    Layout.preferredWidth: 380
                     Layout.fillHeight: true
                     spacing: 14
 
                     AppPanel {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 156
+                        Layout.preferredHeight: 168
                         panelColor: theme.panel
                         borderColor: theme.line
 
@@ -156,6 +170,53 @@ ApplicationWindow {
                                 wrapMode: Text.WrapAnywhere
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
+                            }
+                        }
+                    }
+
+                    AppPanel {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 250
+                        panelColor: theme.panel
+                        borderColor: theme.line
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            anchors.margins: 16
+                            spacing: 10
+
+                            Label {
+                                text: "Inspection Pipeline"
+                                color: theme.ink
+                                font.pixelSize: 16
+                                font.bold: true
+                            }
+
+                            StageStep {
+                                step: 1
+                                title: "Normalize"
+                                detail: "gray conversion, denoise, background estimate"
+                                accent: theme.cyan
+                                ink: theme.ink
+                                muted: theme.muted
+                            }
+
+                            StageStep {
+                                step: 2
+                                title: "Segment"
+                                detail: "contrast mask, edge fusion, morphology cleanup"
+                                accent: theme.blue
+                                ink: theme.ink
+                                muted: theme.muted
+                            }
+
+                            StageStep {
+                                step: 3
+                                title: "Explain"
+                                detail: "shape features, scoring, CSV/JSON reports"
+                                accent: theme.green
+                                ink: theme.ink
+                                muted: theme.muted
                             }
                         }
                     }
@@ -259,9 +320,43 @@ ApplicationWindow {
                             color: "#0f172a"
                             border.color: "#1f2937"
 
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.top: parent.top
+                                height: 42
+                                color: "#111c31"
+                                border.color: "#24324a"
+
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 14
+                                    anchors.rightMargin: 14
+                                    spacing: 10
+
+                                    Label {
+                                        text: inspectionController.outputPath.length > 0 ? "annotated overlay loaded" : "preview standby"
+                                        color: "#dbeafe"
+                                        font.pixelSize: 12
+                                        font.bold: true
+                                        Layout.fillWidth: true
+                                    }
+
+                                    StatusPill {
+                                        label: "DEFECTS"
+                                        value: inspectionController.defectCount.toString()
+                                        accent: inspectionController.defectCount > 0 ? theme.red : theme.green
+                                        ink: theme.ink
+                                    }
+                                }
+                            }
+
                             Image {
                                 anchors.fill: parent
-                                anchors.margins: 16
+                                anchors.leftMargin: 16
+                                anchors.rightMargin: 16
+                                anchors.topMargin: 58
+                                anchors.bottomMargin: 16
                                 source: inspectionController.outputPath
                                 fillMode: Image.PreserveAspectFit
                                 cache: false

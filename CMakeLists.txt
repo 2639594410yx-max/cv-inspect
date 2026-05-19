@@ -87,6 +87,8 @@ if(Qt6_FOUND)
             qml/Components/MetricTile.qml
             qml/Components/RailItem.qml
             qml/Components/DefectCard.qml
+            qml/Components/StageStep.qml
+            qml/Components/StatusPill.qml
     )
 
     include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/DeployQt.cmake)
