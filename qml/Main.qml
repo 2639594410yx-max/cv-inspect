@@ -322,50 +322,21 @@ ApplicationWindow {
                             }
                         }
 
-                        Rectangle {
+                        PreviewFrame {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            radius: 8
-                            color: theme.preview
-                            border.color: theme.previewLine
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.top: parent.top
-                                height: 42
-                                color: theme.previewTop
-                                border.color: theme.previewLine
-
-                                RowLayout {
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 14
-                                    anchors.rightMargin: 14
-                                    spacing: 10
-
-                                    Label {
-                                        text: inspectionController.outputPath.length > 0 ? "annotated overlay loaded" : "preview standby"
-                                        color: theme.paleBlue
-                                        font.pixelSize: 12
-                                        font.bold: true
-                                        Layout.fillWidth: true
-                                    }
-
-                                    StatusPill {
-                                        label: "DEFECTS"
-                                        value: inspectionController.defectCount.toString()
-                                        accent: inspectionController.defectCount > 0 ? theme.red : theme.green
-                                        ink: theme.ink
-                                    }
-                                }
-                            }
+                            frameColor: theme.preview
+                            headerColor: theme.previewTop
+                            borderColor: theme.previewLine
+                            headerTextColor: theme.paleBlue
+                            ink: theme.ink
+                            headerText: inspectionController.outputPath.length > 0 ? "annotated overlay loaded" : "preview standby"
+                            statusLabel: "DEFECTS"
+                            statusValue: inspectionController.defectCount.toString()
+                            statusAccent: inspectionController.defectCount > 0 ? theme.red : theme.green
 
                             Image {
                                 anchors.fill: parent
-                                anchors.leftMargin: 16
-                                anchors.rightMargin: 16
-                                anchors.topMargin: 58
-                                anchors.bottomMargin: 16
                                 source: inspectionController.outputPath
                                 fillMode: Image.PreserveAspectFit
                                 cache: false
