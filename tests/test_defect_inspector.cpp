@@ -1,4 +1,5 @@
 #include "cvdi/DefectInspector.hpp"
+#include "cvdi/Profile.hpp"
 #include "cvdi/ReportWriter.hpp"
 
 #include <opencv2/imgproc.hpp>
@@ -40,6 +41,13 @@ int main() {
         cvdi::InspectorConfig config;
         config.minArea = 30.0;
         config.minContrast = 10.0;
+
+        const auto profiles = cvdi::builtInProfiles();
+        require(profiles.size() == 3, "expected three built-in profiles");
+        require(cvdi::profileByName("balanced").config.minContrast > 0.0, "invalid balanced profile");
+        require(cvdi::profileByName("sensitive").config.minArea <
+                    cvdi::profileByName("strict").config.minArea,
+                "profile sensitivity ordering is invalid");
 
         cvdi::DefectInspector inspector(config);
         const cv::Mat image = makeSyntheticDefectImage();

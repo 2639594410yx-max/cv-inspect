@@ -5,6 +5,7 @@
 ```text
 cvdi_core
   DefectInspector          image pipeline orchestration
+  Profile                  built-in inspection profiles shared by CLI and QML
   Algorithm/DefectFeatures contour feature extraction and scoring
   ReportWriter             CSV/JSON reporting
   Logger                   console/file logging for job runners
@@ -32,6 +33,7 @@ and exposes inspection state through `InspectionController`.
 ```text
 QML button
   -> InspectionController::inspect()
+  -> Profile::profileByName()
   -> DefectInspector::inspectFile()
   -> buildDefectMask()
   -> extractDefects()
@@ -64,5 +66,6 @@ workplace/jobs/*.json
 
 - The algorithm layer is testable without launching a GUI.
 - The CLI and QML app share the same inspection core.
+- Built-in profiles live in one core module, so desktop and batch runs use identical thresholds.
 - QML stays focused on layout and presentation.
 - Reports contain explainable features that can be discussed in interviews.

@@ -31,6 +31,7 @@ add_library(cvdi_core
     src/Algorithm/DefectFeatures.cpp
     src/DefectInspector.cpp
     src/Logger.cpp
+    src/Profile.cpp
     src/ReportWriter.cpp
 )
 

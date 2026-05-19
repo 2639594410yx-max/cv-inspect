@@ -1,5 +1,6 @@
 #include "InspectionController.hpp"
 
+#include "cvdi/Profile.hpp"
 #include "cvdi/ReportWriter.hpp"
 
 #include <opencv2/imgcodecs.hpp>
@@ -86,17 +87,7 @@ void InspectionController::inspect() {
         const auto started = std::chrono::steady_clock::now();
 
         cvdi::InspectorConfig config;
-        if (profile_ == "sensitive") {
-            config.minArea = 22.0;
-            config.minContrast = 8.0;
-            config.blurKernel = 3;
-            config.backgroundKernel = 35;
-        } else if (profile_ == "strict") {
-            config.minArea = 85.0;
-            config.minContrast = 20.0;
-            config.blurKernel = 5;
-            config.backgroundKernel = 51;
-        }
+        config = cvdi::profileByName(profile_.toStdString()).config;
         config.debug = true;
         config.debugDir = std::filesystem::path("output_qml") / "debug";
         cvdi::DefectInspector inspector(config);

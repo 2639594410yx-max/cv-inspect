@@ -1,4 +1,5 @@
 #include "cvdi/DefectInspector.hpp"
+#include "cvdi/Profile.hpp"
 #include "cvdi/ReportWriter.hpp"
 #include "cvdi/Version.hpp"
 
@@ -166,24 +167,7 @@ void printSummary(const std::vector<cvdi::InspectionResult>& results, long long 
 }
 
 void applyProfile(cvdi::InspectorConfig& config, const std::string& profile) {
-    if (profile == "sensitive") {
-        config.minArea = 22.0;
-        config.minContrast = 8.0;
-        config.blurKernel = 3;
-        config.backgroundKernel = 35;
-    } else if (profile == "balanced") {
-        config.minArea = 40.0;
-        config.minContrast = 12.0;
-        config.blurKernel = 5;
-        config.backgroundKernel = 41;
-    } else if (profile == "strict") {
-        config.minArea = 85.0;
-        config.minContrast = 20.0;
-        config.blurKernel = 5;
-        config.backgroundKernel = 51;
-    } else {
-        throw std::runtime_error("Unknown profile: " + profile);
-    }
+    config = cvdi::profileByName(profile).config;
 }
 
 bool isReadableFile(const std::filesystem::path& path) {
