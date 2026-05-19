@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(OpenCV REQUIRED)
-find_package(Qt6 QUIET COMPONENTS Quick Qml)
+find_package(Qt6 QUIET COMPONENTS Quick Qml Concurrent)
 
 execute_process(
     COMMAND git rev-parse --short HEAD
@@ -74,6 +74,7 @@ if(Qt6_FOUND)
     target_link_libraries(defect_inspector_qml
         PRIVATE
             cvdi_core
+            Qt6::Concurrent
             Qt6::Quick
             Qt6::Qml
     )

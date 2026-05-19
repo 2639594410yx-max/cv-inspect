@@ -2,10 +2,21 @@
 
 #include "cvdi/DefectInspector.hpp"
 
+#include <QFutureWatcher>
 #include <QObject>
 #include <QString>
 #include <QStringList>
 #include <QUrl>
+
+struct InspectionJobResult {
+    bool ok = false;
+    QString status;
+    QString outputPath;
+    int defectCount = 0;
+    double throughput = 0.0;
+    QStringList defectRows;
+    cvdi::InspectionResult result;
+};
 
 class InspectionController : public QObject {
     Q_OBJECT
@@ -50,6 +61,7 @@ signals:
 private:
     void setStatus(const QString& status);
     void setBusy(bool busy);
+    void handleInspectionFinished();
 
     QString inputPath_;
     QString outputPath_;
@@ -60,4 +72,5 @@ private:
     QStringList defectRows_;
     bool busy_ = false;
     cvdi::InspectionResult lastResult_;
+    QFutureWatcher<InspectionJobResult> inspectionWatcher_;
 };

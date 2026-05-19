@@ -36,6 +36,7 @@ and exposes inspection state through `InspectionController`.
 ```text
 QML button
   -> InspectionController::inspect()
+  -> QtConcurrent background job
   -> Profile::profileByName()
   -> DefectInspector::inspectFile()
   -> buildDefectMask()
@@ -44,6 +45,10 @@ QML button
   -> ReportWriter
   -> QML result cards and annotated preview
 ```
+
+The QML workbench keeps image analysis off the UI thread. `InspectionController`
+starts a `QtConcurrent` job, tracks it with `QFutureWatcher`, and applies the
+finished result back on the GUI thread so large images do not freeze controls.
 
 ## Evaluation Flow
 
@@ -82,5 +87,6 @@ for panels, buttons, status pills, empty states, and repeated result rows.
 - The algorithm layer is testable without launching a GUI.
 - The CLI and QML app share the same inspection core.
 - Built-in profiles live in one core module, so desktop and batch runs use identical thresholds.
+- Long-running inspections execute in the background while QML stays responsive.
 - QML stays focused on layout composition instead of duplicated styling.
 - Reports contain explainable features that can be discussed in interviews.
