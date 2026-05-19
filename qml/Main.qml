@@ -26,29 +26,16 @@ ApplicationWindow {
         anchors.fill: parent
         spacing: 0
 
-        Rectangle {
-            Layout.preferredWidth: 76
-            Layout.fillHeight: true
-            color: theme.rail
-
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: 12
-                spacing: 12
-
-                RailItem { label: "CV"; fill: theme.blue; textColor: "white" }
-                RailItem { label: "ALG"; textColor: theme.paleBlue }
-                RailItem { label: "RPT"; textColor: theme.paleGreen }
-
-                Item { Layout.fillHeight: true }
-
-                Label {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: inspectionController.buildInfo
-                    color: theme.ghost
-                    font.pixelSize: 11
-                }
-            }
+        WorkspaceRail {
+            primaryLabel: "CV"
+            secondaryLabel: "ALG"
+            tertiaryLabel: "RPT"
+            buildInfo: inspectionController.buildInfo
+            railColor: theme.rail
+            accent: theme.blue
+            secondaryText: theme.paleBlue
+            tertiaryText: theme.paleGreen
+            ghost: theme.ghost
         }
 
         ColumnLayout {

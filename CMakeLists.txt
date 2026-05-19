@@ -101,6 +101,7 @@ if(Qt6_FOUND)
             qml/Components/StageStep.qml
             qml/Components/StatusPill.qml
             qml/Components/HistoryList.qml
+            qml/Components/WorkspaceRail.qml
     )
 
     include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/DeployQt.cmake)
