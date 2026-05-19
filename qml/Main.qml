@@ -217,7 +217,7 @@ ApplicationWindow {
 
                         AppPanel {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 190
+                            Layout.preferredHeight: 200
                             panelColor: theme.panel
                             borderColor: theme.line
 
@@ -226,47 +226,35 @@ ApplicationWindow {
                                 anchors.margins: 16
                                 spacing: 10
 
-                                Label {
-                                    text: "Run History"
-                                    color: theme.ink
-                                    font.pixelSize: 16
-                                    font.bold: true
-                                }
-
-                                ScrollView {
+                                RowLayout {
                                     Layout.fillWidth: true
-                                    Layout.fillHeight: true
-                                    clip: true
+                                    spacing: 10
 
-                                    ListView {
-                                        model: inspectionController.historyRows
-                                        spacing: 8
-                                        delegate: Rectangle {
-                                            width: ListView.view.width
-                                            height: 34
-                                            radius: 6
-                                            color: "#f8fafc"
-                                            border.color: theme.line
+                                    Label {
+                                        Layout.fillWidth: true
+                                        text: "Run History"
+                                        color: theme.ink
+                                        font.pixelSize: 16
+                                        font.bold: true
+                                    }
 
-                                            Label {
-                                                anchors.fill: parent
-                                                anchors.leftMargin: 10
-                                                anchors.rightMargin: 10
-                                                verticalAlignment: Text.AlignVCenter
-                                                text: modelData
-                                                color: theme.ink
-                                                font.pixelSize: 11
-                                                elide: Text.ElideRight
-                                            }
-                                        }
+                                    StatusPill {
+                                        label: "RECENT"
+                                        value: inspectionController.historyRows.length
+                                        accentColor: theme.cyan
                                     }
                                 }
 
-                                Label {
-                                    visible: inspectionController.historyRows.length === 0
-                                    text: "No completed runs yet."
-                                    color: theme.muted
-                                    font.pixelSize: 12
+                                HistoryList {
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    rows: inspectionController.historyRows
+                                    emptyText: "No completed runs yet."
+                                    surface: "#f8fafc"
+                                    borderColor: theme.line
+                                    ink: theme.ink
+                                    muted: theme.muted
+                                    accent: theme.cyan
                                 }
                             }
                         }

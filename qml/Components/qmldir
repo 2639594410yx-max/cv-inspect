@@ -10,3 +10,4 @@ RailItem 1.0 RailItem.qml
 DefectCard 1.0 DefectCard.qml
 StageStep 1.0 StageStep.qml
 StatusPill 1.0 StatusPill.qml
+HistoryList 1.0 HistoryList.qml
