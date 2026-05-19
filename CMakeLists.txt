@@ -78,11 +78,17 @@ if(Qt6_FOUND)
             Qt6::Qml
     )
 
+    set_source_files_properties(qml/Components/AppTheme.qml
+        PROPERTIES
+            QT_QML_SINGLETON_TYPE TRUE
+    )
+
     qt_add_qml_module(defect_inspector_qml
         URI CvDefectInspector
         VERSION 1.0
         QML_FILES
             qml/Main.qml
+            qml/Components/AppTheme.qml
             qml/Components/AppPanel.qml
             qml/Components/PrimaryButton.qml
             qml/Components/MetricTile.qml

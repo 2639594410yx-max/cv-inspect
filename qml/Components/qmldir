@@ -1,4 +1,5 @@
 module Components
+singleton AppTheme 1.0 AppTheme.qml
 AppPanel 1.0 AppPanel.qml
 PrimaryButton 1.0 PrimaryButton.qml
 MetricTile 1.0 MetricTile.qml

@@ -12,21 +12,8 @@ ApplicationWindow {
     minimumHeight: 700
     visible: true
     title: "CV Inspect"
-    color: "#eef2f7"
-
-    QtObject {
-        id: theme
-        readonly property color ink: "#172033"
-        readonly property color muted: "#687386"
-        readonly property color panel: "#ffffff"
-        readonly property color line: "#d6dce8"
-        readonly property color blue: "#2563eb"
-        readonly property color cyan: "#0891b2"
-        readonly property color green: "#15803d"
-        readonly property color amber: "#b45309"
-        readonly property color red: "#b91c1c"
-        readonly property color rail: "#111827"
-    }
+    color: AppTheme.background
+    readonly property QtObject theme: AppTheme
 
     FileDialog {
         id: imageDialog
@@ -50,15 +37,15 @@ ApplicationWindow {
                 spacing: 12
 
                 RailItem { label: "CV"; fill: theme.blue; textColor: "white" }
-                RailItem { label: "ALG"; textColor: "#dbeafe" }
-                RailItem { label: "RPT"; textColor: "#d1fae5" }
+                RailItem { label: "ALG"; textColor: theme.paleBlue }
+                RailItem { label: "RPT"; textColor: theme.paleGreen }
 
                 Item { Layout.fillHeight: true }
 
                 Label {
                     Layout.alignment: Qt.AlignHCenter
                     text: "0.1"
-                    color: "#94a3b8"
+                    color: theme.ghost
                     font.pixelSize: 11
                 }
             }
@@ -72,7 +59,7 @@ ApplicationWindow {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 84
-                color: "#ffffff"
+                color: theme.panel
                 border.color: theme.line
 
                 RowLayout {
@@ -317,16 +304,16 @@ ApplicationWindow {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             radius: 8
-                            color: "#0f172a"
-                            border.color: "#1f2937"
+                            color: theme.preview
+                            border.color: theme.previewLine
 
                             Rectangle {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 anchors.top: parent.top
                                 height: 42
-                                color: "#111c31"
-                                border.color: "#24324a"
+                                color: theme.previewTop
+                                border.color: theme.previewLine
 
                                 RowLayout {
                                     anchors.fill: parent
@@ -336,7 +323,7 @@ ApplicationWindow {
 
                                     Label {
                                         text: inspectionController.outputPath.length > 0 ? "annotated overlay loaded" : "preview standby"
-                                        color: "#dbeafe"
+                                        color: theme.paleBlue
                                         font.pixelSize: 12
                                         font.bold: true
                                         Layout.fillWidth: true
