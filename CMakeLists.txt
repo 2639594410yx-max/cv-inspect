@@ -97,6 +97,10 @@ endif()
 
 enable_testing()
 add_test(NAME cvdi_tests COMMAND cvdi_tests)
+add_test(NAME cvdi_cli_doctor COMMAND defect_inspector --doctor)
+set_tests_properties(cvdi_cli_doctor PROPERTIES
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+)
 
 if (MSVC)
     target_compile_options(cvdi_core PRIVATE /W4)

@@ -153,7 +153,14 @@ Options:
   --min-contrast <val>   Override profile minimum local contrast.
   --recursive            Recursively scan input directories.
   --debug                Save intermediate images.
+  --doctor               Validate workspace files and sample assets.
   --help                 Show help.
+```
+
+Environment check:
+
+```bash
+./build/defect_inspector --doctor
 ```
 
 ## Test

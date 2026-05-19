@@ -2,11 +2,13 @@
 #include "cvdi/ReportWriter.hpp"
 #include "cvdi/Version.hpp"
 
+#include <opencv2/core/version.hpp>
 #include <opencv2/imgcodecs.hpp>
 
 #include <algorithm>
 #include <chrono>
 #include <filesystem>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
@@ -24,6 +26,7 @@ struct CliOptions {
     double minContrast = -1.0;
     bool recursive = false;
     bool debug = false;
+    bool doctor = false;
     bool version = false;
     bool help = false;
 };
@@ -41,6 +44,7 @@ void printUsage() {
         << "  --min-contrast <val>   Override profile minimum local contrast.\n"
         << "  --recursive            Recursively scan input directories.\n"
         << "  --debug                Save intermediate images.\n"
+        << "  --doctor               Validate workspace files and sample assets.\n"
         << "  --version              Show build version.\n"
         << "  --help                 Show this help message.\n";
 }
@@ -70,6 +74,8 @@ CliOptions parseArgs(int argc, char** argv) {
             options.recursive = true;
         } else if (arg == "--debug") {
             options.debug = true;
+        } else if (arg == "--doctor") {
+            options.doctor = true;
         } else if (arg == "--version") {
             options.version = true;
         } else if (arg == "--help" || arg == "-h") {
@@ -180,6 +186,71 @@ void applyProfile(cvdi::InspectorConfig& config, const std::string& profile) {
     }
 }
 
+bool isReadableFile(const std::filesystem::path& path) {
+    std::ifstream in(path, std::ios::binary);
+    return in.good();
+}
+
+int runDoctor() {
+    struct Check {
+        std::string name;
+        bool passed = false;
+        std::string detail;
+    };
+
+    std::vector<Check> checks;
+    auto addPathCheck = [&](const std::string& name, const std::filesystem::path& path, bool expectDirectory) {
+        const bool exists = expectDirectory ? std::filesystem::is_directory(path)
+                                            : isReadableFile(path);
+        checks.push_back({name, exists, path.string()});
+    };
+
+    addPathCheck("samples directory", "samples", true);
+    addPathCheck("workspace config", "workplace/config/inspection_profiles.json", false);
+    addPathCheck("sample inspection job", "workplace/jobs/sample_inspection.json", false);
+    addPathCheck("sample evaluation job", "workplace/jobs/sample_evaluation.json", false);
+    addPathCheck("reports directory", "workplace/reports", true);
+    addPathCheck("artifacts directory", "workplace/artifacts", true);
+
+    std::size_t sampleCount = 0;
+    if (std::filesystem::is_directory("samples")) {
+        sampleCount = collectImages("samples", false).size();
+    }
+    checks.push_back({"sample images", sampleCount >= 3, std::to_string(sampleCount) + " image(s)"});
+
+    bool inspectionOk = false;
+    std::string inspectionDetail;
+    try {
+        if (std::filesystem::exists("samples/sample_1.png")) {
+            cvdi::InspectorConfig config;
+            applyProfile(config, "balanced");
+            cvdi::DefectInspector inspector(config);
+            const auto result = inspector.inspectFile("samples/sample_1.png");
+            inspectionOk = !result.annotatedImage.empty();
+            inspectionDetail = std::to_string(result.defects.size()) + " defect(s)";
+        } else {
+            inspectionDetail = "samples/sample_1.png missing";
+        }
+    } catch (const std::exception& ex) {
+        inspectionDetail = ex.what();
+    }
+    checks.push_back({"sample inspection", inspectionOk, inspectionDetail});
+
+    std::cout << "cv-inspect doctor\n"
+              << "version=" << cvdi::kProjectVersion << '\n'
+              << "git_sha=" << cvdi::kGitSha << '\n'
+              << "opencv=" << CV_VERSION << "\n\n";
+
+    bool allPassed = true;
+    for (const auto& check : checks) {
+        std::cout << (check.passed ? "[ok] " : "[fail] ")
+                  << check.name << " - " << check.detail << '\n';
+        allPassed = allPassed && check.passed;
+    }
+
+    return allPassed ? 0 : 2;
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -193,6 +264,9 @@ int main(int argc, char** argv) {
         if (options.help) {
             printUsage();
             return 0;
+        }
+        if (options.doctor) {
+            return runDoctor();
         }
         if (options.input.empty()) {
             printUsage();
