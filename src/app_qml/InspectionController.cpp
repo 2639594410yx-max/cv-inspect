@@ -7,6 +7,7 @@
 #include <opencv2/imgcodecs.hpp>
 
 #include <QDir>
+#include <QDateTime>
 #include <QFileInfo>
 #include <QStandardPaths>
 #include <QtConcurrent>
@@ -70,6 +71,10 @@ QStringList InspectionController::defectRows() const {
     return defectRows_;
 }
 
+QStringList InspectionController::historyRows() const {
+    return historyRows_;
+}
+
 bool InspectionController::busy() const {
     return busy_;
 }
@@ -127,8 +132,11 @@ void InspectionController::inspect() {
             const auto elapsedMs = std::chrono::duration_cast<std::chrono::milliseconds>(finished - started).count();
 
             job.ok = true;
+            job.inputPath = inputPath;
+            job.profile = profile;
             job.outputPath = QUrl::fromLocalFile(annotatedPath).toString();
             job.defectCount = static_cast<int>(job.result.defects.size());
+            job.elapsedMs = static_cast<int>(elapsedMs);
             job.throughput = 1000.0 / std::max(1LL, elapsedMs);
             for (std::size_t i = 0; i < job.result.defects.size(); ++i) {
                 const auto& defect = job.result.defects[i];
@@ -197,6 +205,17 @@ void InspectionController::handleInspectionFinished() {
         lastResult_ = job.result;
         emit outputPathChanged();
         emit resultChanged();
+
+        historyRows_.prepend(QString("%1 | %2 | %3 defects | %4 ms | %5")
+                                 .arg(QDateTime::currentDateTime().toString("HH:mm:ss"))
+                                 .arg(job.profile)
+                                 .arg(job.defectCount)
+                                 .arg(job.elapsedMs)
+                                 .arg(QFileInfo(job.inputPath).fileName()));
+        while (historyRows_.size() > 6) {
+            historyRows_.removeLast();
+        }
+        emit historyChanged();
     }
 
     setStatus(job.status);

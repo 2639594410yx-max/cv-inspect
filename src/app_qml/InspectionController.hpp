@@ -11,8 +11,11 @@
 struct InspectionJobResult {
     bool ok = false;
     QString status;
+    QString inputPath;
+    QString profile;
     QString outputPath;
     int defectCount = 0;
+    int elapsedMs = 0;
     double throughput = 0.0;
     QStringList defectRows;
     cvdi::InspectionResult result;
@@ -28,6 +31,7 @@ class InspectionController : public QObject {
     Q_PROPERTY(int defectCount READ defectCount NOTIFY resultChanged)
     Q_PROPERTY(double throughput READ throughput NOTIFY resultChanged)
     Q_PROPERTY(QStringList defectRows READ defectRows NOTIFY resultChanged)
+    Q_PROPERTY(QStringList historyRows READ historyRows NOTIFY historyChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
 
 public:
@@ -49,6 +53,7 @@ public:
     int defectCount() const;
     double throughput() const;
     QStringList defectRows() const;
+    QStringList historyRows() const;
     bool busy() const;
 
     Q_INVOKABLE void inspect();
@@ -61,6 +66,7 @@ signals:
     void profileChanged();
     void statusChanged();
     void resultChanged();
+    void historyChanged();
     void busyChanged();
 
 private:
@@ -75,6 +81,7 @@ private:
     int defectCount_ = 0;
     double throughput_ = 0.0;
     QStringList defectRows_;
+    QStringList historyRows_;
     bool busy_ = false;
     cvdi::InspectionResult lastResult_;
     QFutureWatcher<InspectionJobResult> inspectionWatcher_;

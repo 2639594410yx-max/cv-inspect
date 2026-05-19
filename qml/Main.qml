@@ -217,6 +217,62 @@ ApplicationWindow {
 
                         AppPanel {
                             Layout.fillWidth: true
+                            Layout.preferredHeight: 190
+                            panelColor: theme.panel
+                            borderColor: theme.line
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 16
+                                spacing: 10
+
+                                Label {
+                                    text: "Run History"
+                                    color: theme.ink
+                                    font.pixelSize: 16
+                                    font.bold: true
+                                }
+
+                                ScrollView {
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    clip: true
+
+                                    ListView {
+                                        model: inspectionController.historyRows
+                                        spacing: 8
+                                        delegate: Rectangle {
+                                            width: ListView.view.width
+                                            height: 34
+                                            radius: 6
+                                            color: "#f8fafc"
+                                            border.color: theme.line
+
+                                            Label {
+                                                anchors.fill: parent
+                                                anchors.leftMargin: 10
+                                                anchors.rightMargin: 10
+                                                verticalAlignment: Text.AlignVCenter
+                                                text: modelData
+                                                color: theme.ink
+                                                font.pixelSize: 11
+                                                elide: Text.ElideRight
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Label {
+                                    visible: inspectionController.historyRows.length === 0
+                                    text: "No completed runs yet."
+                                    color: theme.muted
+                                    font.pixelSize: 12
+                                }
+                            }
+                        }
+
+                        AppPanel {
+                            Layout.fillWidth: true
                             Layout.preferredHeight: 260
                             panelColor: theme.panel
                             borderColor: theme.line
