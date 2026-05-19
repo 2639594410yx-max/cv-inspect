@@ -11,7 +11,7 @@ ApplicationWindow {
     minimumWidth: 1100
     minimumHeight: 700
     visible: true
-    title: "CV Defect Inspector"
+    title: "CV Inspect"
     color: "#eef2f7"
 
     QtObject {

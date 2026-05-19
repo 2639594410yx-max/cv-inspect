@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(cv_defect_inspector VERSION 0.1.0 LANGUAGES CXX)
+project(cv_inspect VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)

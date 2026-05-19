@@ -30,7 +30,7 @@ struct CliOptions {
 
 void printUsage() {
     std::cout
-        << "cv-defect-inspector\n\n"
+        << "cv-inspect\n\n"
         << "Usage:\n"
         << "  defect_inspector --input <image-or-dir> --output <dir> [options]\n\n"
         << "Options:\n"
@@ -186,7 +186,7 @@ int main(int argc, char** argv) {
     try {
         const CliOptions options = parseArgs(argc, argv);
         if (options.version) {
-            std::cout << "cv-defect-inspector " << cvdi::kProjectVersion
+            std::cout << "cv-inspect " << cvdi::kProjectVersion
                       << " (" << cvdi::kGitSha << ")\n";
             return 0;
         }

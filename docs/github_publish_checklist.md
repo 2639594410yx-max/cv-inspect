@@ -15,7 +15,7 @@
 git init
 git add .
 git status
-git commit -m "Initial cv defect inspector project"
+git commit -m "Initial cv-inspect project"
 ```
 
 ## Suggested GitHub Description

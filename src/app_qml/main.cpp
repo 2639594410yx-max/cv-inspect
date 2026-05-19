@@ -7,7 +7,7 @@
 int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     app.setOrganizationName("ResumeProjects");
-    app.setApplicationName("CV Defect Inspector");
+    app.setApplicationName("CV Inspect");
 
     InspectionController controller;
 

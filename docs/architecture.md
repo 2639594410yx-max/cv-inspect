@@ -1,6 +1,6 @@
 # Architecture
 
-`cv-defect-inspector` is split into four small layers:
+`cv-inspect` is split into four small layers:
 
 ```text
 cvdi_core

@@ -1,4 +1,4 @@
-# cv-defect-inspector
+# cv-inspect
 
 A C++17/OpenCV industrial vision toolkit for detecting surface defects such as
 scratches, stains, edge chips, and abnormal high-contrast regions.
@@ -242,7 +242,7 @@ JSON structure:
 ## Project Structure
 
 ```text
-cv-defect-inspector/
+cv-inspect/
   CMakeLists.txt
   CMakePresets.json
   include/cvdi/

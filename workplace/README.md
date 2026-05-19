@@ -1,4 +1,4 @@
-# cv-defect-inspector Workplace
+# cv-inspect Workplace
 
 This folder keeps local demo jobs, runtime profiles, scripts, generated reports,
 and temporary artifacts separate from source code.
