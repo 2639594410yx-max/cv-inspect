@@ -12,9 +12,19 @@ Rectangle {
 
     Layout.fillWidth: true
     implicitHeight: 68
-    radius: 7
-    color: "#f8fafc"
-    border.color: "#dfe5ef"
+    radius: 8
+    color: "#f6f9fd"
+    border.color: "#d9e2ef"
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 3
+        radius: 2
+        color: accent
+        opacity: 0.78
+    }
 
     RowLayout {
         anchors.fill: parent
@@ -25,12 +35,13 @@ Rectangle {
             Layout.preferredWidth: 28
             Layout.preferredHeight: 28
             radius: 14
-            color: accent
+            color: Qt.rgba(accent.r, accent.g, accent.b, 0.12)
+            border.color: Qt.rgba(accent.r, accent.g, accent.b, 0.42)
 
             Label {
                 anchors.centerIn: parent
                 text: step
-                color: "white"
+                color: accent
                 font.bold: true
                 font.pixelSize: 12
             }

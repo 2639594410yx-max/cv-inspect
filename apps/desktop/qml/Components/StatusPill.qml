@@ -10,9 +10,9 @@ Rectangle {
 
     implicitHeight: 34
     implicitWidth: pillRow.implicitWidth + 24
-    radius: 6
-    color: "#f8fafc"
-    border.color: "#d8e0ec"
+    radius: 8
+    color: Qt.rgba(accent.r, accent.g, accent.b, 0.08)
+    border.color: Qt.rgba(accent.r, accent.g, accent.b, 0.24)
 
     RowLayout {
         id: pillRow
@@ -20,10 +20,11 @@ Rectangle {
         spacing: 8
 
         Rectangle {
-            Layout.preferredWidth: 8
-            Layout.preferredHeight: 8
-            radius: 4
+            Layout.preferredWidth: 9
+            Layout.preferredHeight: 9
+            radius: 5
             color: accent
+            border.color: Qt.rgba(1, 1, 1, 0.75)
         }
 
         Label {

@@ -15,9 +15,17 @@ Rectangle {
     property color tertiaryText: "#d1fae5"
     property color ghost: "#94a3b8"
 
-    Layout.preferredWidth: 76
+    Layout.preferredWidth: 78
     Layout.fillHeight: true
     color: root.railColor
+
+    Rectangle {
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 1
+        color: "#243047"
+    }
 
     ColumnLayout {
         anchors.fill: parent
@@ -26,10 +34,11 @@ Rectangle {
 
         Rectangle {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 46
-            Layout.preferredHeight: 46
-            radius: 10
+            Layout.preferredWidth: 48
+            Layout.preferredHeight: 48
+            radius: 8
             color: root.accent
+            border.color: Qt.rgba(1, 1, 1, 0.18)
 
             Rectangle {
                 anchors.fill: parent
@@ -53,7 +62,7 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: 28
             Layout.preferredHeight: 1
-            color: "#334155"
+            color: "#2f3b52"
         }
 
         RailItem {

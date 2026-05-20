@@ -52,6 +52,7 @@ ApplicationWindow {
                 borderColor: theme.line
                 ink: theme.ink
                 muted: theme.muted
+                accent: theme.cyan
 
                 StatusPill {
                     label: "PROFILE"

@@ -9,10 +9,32 @@ Rectangle {
     property color borderColor: "#d6dce8"
     property color ink: "#172033"
     property color muted: "#687386"
+    property color accent: "#2563eb"
     default property alias actions: actionRow.data
 
     color: panelColor
     border.color: borderColor
+
+    gradient: Gradient {
+        GradientStop { position: 0.0; color: "#ffffff" }
+        GradientStop { position: 1.0; color: panelColor }
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 4
+        color: accent
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 1
+        color: borderColor
+    }
 
     RowLayout {
         anchors.fill: parent
@@ -27,7 +49,7 @@ Rectangle {
             Label {
                 text: heading
                 color: ink
-                font.pixelSize: 20
+                font.pixelSize: 21
                 font.bold: true
             }
 
@@ -40,7 +62,7 @@ Rectangle {
 
         RowLayout {
             id: actionRow
-            spacing: 14
+            spacing: 10
         }
     }
 }

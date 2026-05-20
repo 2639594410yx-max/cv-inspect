@@ -25,9 +25,18 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        height: 42
+        height: 46
         color: root.headerColor
         border.color: root.borderColor
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            height: 1
+            color: "#ffffff"
+            opacity: 0.08
+        }
 
         RowLayout {
             anchors.fill: parent
@@ -61,7 +70,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.leftMargin: 14
         anchors.rightMargin: 14
-        anchors.topMargin: 56
+        anchors.topMargin: 62
         anchors.bottomMargin: 14
         clip: true
     }

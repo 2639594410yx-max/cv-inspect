@@ -11,10 +11,10 @@ Rectangle {
     property color blue: "#2563eb"
 
     width: ListView.view ? ListView.view.width : 320
-    height: 58
-    radius: 7
-    color: "#f9fbff"
-    border.color: "#dfe5ef"
+    height: 62
+    radius: 8
+    color: "#f6f9fd"
+    border.color: "#d9e2ef"
 
     RowLayout {
         anchors.fill: parent
@@ -22,9 +22,9 @@ Rectangle {
         spacing: 10
 
         Rectangle {
-            Layout.preferredWidth: 8
+            Layout.preferredWidth: 9
             Layout.fillHeight: true
-            radius: 4
+            radius: 5
             color: rowText.indexOf("scratch") >= 0 ? amber
                  : rowText.indexOf("spot") >= 0 ? red
                  : rowText.indexOf("edge_chip") >= 0 ? cyan

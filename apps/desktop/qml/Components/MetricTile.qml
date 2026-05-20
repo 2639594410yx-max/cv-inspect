@@ -12,16 +12,16 @@ Rectangle {
 
     Layout.fillWidth: true
     implicitHeight: 104
-    color: "#f9fbff"
+    color: "#f6f9fd"
     radius: 8
-    border.color: "#dfe5ef"
+    border.color: "#d9e2ef"
 
     Rectangle {
-        width: 4
+        height: 3
         anchors.left: parent.left
+        anchors.right: parent.right
         anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        radius: 2
+        radius: 1
         color: accent
     }
 
@@ -43,7 +43,7 @@ Rectangle {
         Label {
             text: value
             color: ink
-            font.pixelSize: 30
+            font.pixelSize: 28
             font.bold: true
             Layout.fillWidth: true
             elide: Text.ElideRight
