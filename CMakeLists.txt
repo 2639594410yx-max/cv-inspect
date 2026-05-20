@@ -10,18 +10,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(OpenCV REQUIRED)
 find_package(Qt6 QUIET COMPONENTS Quick Qml Concurrent)
 
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/GitVersion.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/ProjectWarnings.cmake)
 
-execute_process(
-    COMMAND git rev-parse --short HEAD
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    OUTPUT_VARIABLE CVDI_GIT_SHA
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-)
-if(NOT CVDI_GIT_SHA)
-    set(CVDI_GIT_SHA "unknown")
-endif()
+cvdi_resolve_git_sha(CVDI_GIT_SHA)
 
 configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Version.hpp.in
