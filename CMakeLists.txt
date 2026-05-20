@@ -99,6 +99,7 @@ if(Qt6_FOUND)
             apps/desktop/qml/Components/BusyOverlay.qml
             apps/desktop/qml/Components/PrimaryButton.qml
             apps/desktop/qml/Components/MetricTile.qml
+            apps/desktop/qml/Components/InsightBanner.qml
             apps/desktop/qml/Components/RailItem.qml
             apps/desktop/qml/Components/DefectCard.qml
             apps/desktop/qml/Components/StageStep.qml

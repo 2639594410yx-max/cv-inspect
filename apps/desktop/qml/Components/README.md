@@ -9,7 +9,7 @@ compose these components instead of duplicating visual styling inline.
 - `WorkbenchHeader.qml`, `WorkspaceRail.qml`: application shell.
 - `AppPanel.qml`, `PreviewFrame.qml`: major content containers.
 - `PrimaryButton.qml`, `StatusPill.qml`, `SegmentSelector.qml`: controls and status atoms.
-- `MetricTile.qml`, `StageStep.qml`, `HistoryList.qml`, `DefectCard.qml`: inspection-specific repeated content.
+- `MetricTile.qml`, `InsightBanner.qml`, `StageStep.qml`, `HistoryList.qml`, `DefectCard.qml`: inspection-specific repeated content.
 - `EmptyState.qml`, `BusyOverlay.qml`: operational states.
 
 ## Style Rules

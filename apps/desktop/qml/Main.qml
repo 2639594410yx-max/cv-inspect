@@ -110,7 +110,7 @@ ApplicationWindow {
 
                         AppPanel {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 236
+                            Layout.preferredHeight: 286
                             panelColor: theme.panel
                             borderColor: theme.line
 
@@ -147,14 +147,16 @@ ApplicationWindow {
                                     onSelected: function(value) { inspectionController.backend = value }
                                 }
 
-                                Label {
-                                    text: inspectionController.inputPath.length > 0
-                                          ? inspectionController.inputPath
-                                          : "No image selected"
-                                    color: theme.muted
-                                    wrapMode: Text.WrapAnywhere
+                                InsightBanner {
+                                    label: inspectionController.inputPath.length > 0 ? "Image ready" : "Waiting for image"
+                                    detail: inspectionController.inputPath.length > 0
+                                            ? inspectionController.inputPath
+                                            : "Open an inspection image to enable the run pipeline."
+                                    mark: "IN"
+                                    accent: inspectionController.inputPath.length > 0 ? theme.green : theme.cyan
+                                    ink: theme.ink
+                                    muted: theme.muted
                                     Layout.fillWidth: true
-                                    Layout.fillHeight: true
                                 }
                             }
                         }
@@ -303,11 +305,13 @@ ApplicationWindow {
                                     }
                                 }
 
-                                Label {
-                                    text: inspectionController.status
-                                    color: inspectionController.busy ? theme.blue : theme.muted
-                                    wrapMode: Text.WordWrap
-                                    Layout.fillWidth: true
+                                InsightBanner {
+                                    label: inspectionController.busy ? "Inspection in progress" : "Inspection status"
+                                    detail: inspectionController.status
+                                    mark: inspectionController.busy ? "RUN" : "OK"
+                                    accent: inspectionController.busy ? theme.amber : theme.cyan
+                                    ink: theme.ink
+                                    muted: theme.muted
                                 }
                             }
                         }
