@@ -271,6 +271,9 @@ cv-inspect/
       InspectionController.cpp
       InspectionController.hpp
       main.cpp
+      qml/
+        Main.qml
+        Components/
     Algorithm/DefectFeatures.cpp
     DefectInspector.cpp
     ReportWriter.cpp
@@ -281,9 +284,6 @@ cv-inspect/
     run_inspection_job.cpp
   evaluation/
     sample_annotations.csv
-  qml/
-    Main.qml
-    Components/
   workplace/
     config/
     jobs/

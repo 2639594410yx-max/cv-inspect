@@ -8,7 +8,8 @@ outputs and generated reports are ignored.
 
 Tracked:
 
-- `src/`, `include/`, `tools/`, `tests/`, `qml/`
+- `src/`, `include/`, `tools/`, `tests/`
+- `src/app_qml/qml/` for the Qt Quick desktop UI
 - `cmake/`, `CMakeLists.txt`, `CMakePresets.json`
 - `.vscode/` task, launch, and settings templates
 - `workplace/` job/config templates and `.gitkeep` placeholders
@@ -45,4 +46,3 @@ Before tagging or publishing:
 3. Run the sample generation and evaluation scripts from `workplace/scripts`.
 4. Run the QML app and verify the dashboard loads.
 5. Update `docs/release_notes.md` and `docs/resume_pitch.md`.
-

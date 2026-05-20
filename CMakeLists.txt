@@ -73,7 +73,7 @@ if(Qt6_FOUND)
             Qt6::Qml
     )
 
-    set_source_files_properties(qml/Components/AppTheme.qml
+    set_source_files_properties(src/app_qml/qml/Components/AppTheme.qml
         PROPERTIES
             QT_QML_SINGLETON_TYPE TRUE
     )
@@ -82,22 +82,22 @@ if(Qt6_FOUND)
         URI CvDefectInspector
         VERSION 1.0
         QML_FILES
-            qml/Main.qml
-            qml/Components/AppTheme.qml
-            qml/Components/AppPanel.qml
-            qml/Components/WorkbenchHeader.qml
-            qml/Components/EmptyState.qml
-            qml/Components/BusyOverlay.qml
-            qml/Components/PrimaryButton.qml
-            qml/Components/MetricTile.qml
-            qml/Components/RailItem.qml
-            qml/Components/DefectCard.qml
-            qml/Components/StageStep.qml
-            qml/Components/StatusPill.qml
-            qml/Components/HistoryList.qml
-            qml/Components/WorkspaceRail.qml
-            qml/Components/PreviewFrame.qml
-            qml/Components/SectionHeader.qml
+            src/app_qml/qml/Main.qml
+            src/app_qml/qml/Components/AppTheme.qml
+            src/app_qml/qml/Components/AppPanel.qml
+            src/app_qml/qml/Components/WorkbenchHeader.qml
+            src/app_qml/qml/Components/EmptyState.qml
+            src/app_qml/qml/Components/BusyOverlay.qml
+            src/app_qml/qml/Components/PrimaryButton.qml
+            src/app_qml/qml/Components/MetricTile.qml
+            src/app_qml/qml/Components/RailItem.qml
+            src/app_qml/qml/Components/DefectCard.qml
+            src/app_qml/qml/Components/StageStep.qml
+            src/app_qml/qml/Components/StatusPill.qml
+            src/app_qml/qml/Components/HistoryList.qml
+            src/app_qml/qml/Components/WorkspaceRail.qml
+            src/app_qml/qml/Components/PreviewFrame.qml
+            src/app_qml/qml/Components/SectionHeader.qml
     )
 
     include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/DeployQt.cmake)
