@@ -61,6 +61,13 @@ ApplicationWindow {
                 }
 
                 StatusPill {
+                    label: "BACKEND"
+                    value: inspectionController.backend
+                    accent: inspectionController.backend === "halcon" ? theme.amber : theme.blue
+                    ink: theme.ink
+                }
+
+                StatusPill {
                     label: "STATE"
                     value: inspectionController.busy ? "running" : "ready"
                     accent: inspectionController.busy ? theme.amber : theme.green
@@ -102,7 +109,7 @@ ApplicationWindow {
 
                         AppPanel {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 168
+                            Layout.preferredHeight: 224
                             panelColor: theme.panel
                             borderColor: theme.line
 
@@ -117,11 +124,20 @@ ApplicationWindow {
                                     muted: theme.muted
                                 }
 
+                                Label { text: "Profile"; color: theme.muted; font.pixelSize: 12 }
                                 ComboBox {
                                     model: ["sensitive", "balanced", "strict"]
                                     currentIndex: model.indexOf(inspectionController.profile)
                                     Layout.fillWidth: true
                                     onActivated: inspectionController.profile = currentText
+                                }
+
+                                Label { text: "Vision backend"; color: theme.muted; font.pixelSize: 12 }
+                                ComboBox {
+                                    model: ["opencv", "halcon"]
+                                    currentIndex: model.indexOf(inspectionController.backend)
+                                    Layout.fillWidth: true
+                                    onActivated: inspectionController.backend = currentText
                                 }
 
                                 Label {

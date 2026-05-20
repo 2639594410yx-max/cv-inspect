@@ -51,6 +51,18 @@ void InspectionController::setProfile(const QString& profile) {
     emit profileChanged();
 }
 
+QString InspectionController::backend() const {
+    return backend_;
+}
+
+void InspectionController::setBackend(const QString& backend) {
+    if (backend_ == backend) {
+        return;
+    }
+    backend_ = backend;
+    emit backendChanged();
+}
+
 QString InspectionController::status() const {
     return status_;
 }
@@ -106,9 +118,10 @@ void InspectionController::inspect() {
     const QString inputPath = inputInfo.absoluteFilePath();
     const QString baseName = inputInfo.completeBaseName();
     const QString profile = profile_;
+    const QString backend = backend_;
     const QString outputRoot = QDir::currentPath() + "/output_qml";
 
-    inspectionWatcher_.setFuture(QtConcurrent::run([inputPath, baseName, profile, outputRoot]() {
+    inspectionWatcher_.setFuture(QtConcurrent::run([inputPath, baseName, profile, backend, outputRoot]() {
         InspectionJobResult job;
         const auto started = std::chrono::steady_clock::now();
 
@@ -117,7 +130,8 @@ void InspectionController::inspect() {
             config.debug = true;
             config.debugDir = std::filesystem::path("output_qml") / "debug";
 
-            cvdi::DefectInspector inspector(config);
+            const cvdi::VisionBackendKind backendKind = cvdi::visionBackendKindFromString(backend.toStdString());
+            cvdi::DefectInspector inspector(config, backendKind);
             job.result = inspector.inspectFile(inputPath.toStdString());
 
             QDir outputDir(outputRoot);
@@ -134,6 +148,7 @@ void InspectionController::inspect() {
             job.ok = true;
             job.inputPath = inputPath;
             job.profile = profile;
+            job.backend = QString::fromStdString(cvdi::toString(backendKind));
             job.outputPath = QUrl::fromLocalFile(annotatedPath).toString();
             job.defectCount = static_cast<int>(job.result.defects.size());
             job.elapsedMs = static_cast<int>(elapsedMs);
@@ -148,7 +163,10 @@ void InspectionController::inspect() {
                                            .arg(defect.circularity, 0, 'f', 2)
                                            .arg(defect.solidity, 0, 'f', 2));
             }
-            job.status = QString("Detected %1 defects in %2 ms.").arg(job.defectCount).arg(elapsedMs);
+            job.status = QString("%1 backend detected %2 defects in %3 ms.")
+                             .arg(job.backend)
+                             .arg(job.defectCount)
+                             .arg(elapsedMs);
         } catch (const std::exception& ex) {
             job.status = QString("Inspection failed: %1").arg(ex.what());
         }
@@ -208,7 +226,7 @@ void InspectionController::handleInspectionFinished() {
 
         historyRows_.prepend(QString("%1 | %2 | %3 defects | %4 ms | %5")
                                  .arg(QDateTime::currentDateTime().toString("HH:mm:ss"))
-                                 .arg(job.profile)
+                                 .arg(job.profile + "/" + job.backend)
                                  .arg(job.defectCount)
                                  .arg(job.elapsedMs)
                                  .arg(QFileInfo(job.inputPath).fileName()));

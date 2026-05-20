@@ -23,6 +23,7 @@ sample generation, annotated output images, and CSV/JSON reports.
 - Lightweight CTest-based smoke tests
 - Synthetic sample generator for quick demos
 - Qt 6/QML desktop frontend for visual inspection demos
+- Desktop controls for inspection profile and OpenCV/HALCON backend selection
 - CMake presets, QML components, and GitHub Actions CI
 - Evaluation tool for precision, recall, and F1 measurement
 - Workplace job runner for reproducible inspection tasks
@@ -139,8 +140,9 @@ $env:Path='C:\Qt\6.9.1\msvc2022_64\bin;D:\code\sln\3rdparty\opencv\4.12.0\build\
 .\build\defect_inspector_qml.exe
 ```
 
-The QML frontend lets you open an image, run inspection, view the annotated
-result, and see defect count, throughput, and defect-type summary.
+The QML frontend lets you open an image, choose an inspection profile, choose
+the OpenCV or HALCON-ready backend, run inspection, view the annotated result,
+and see defect count, throughput, defect-type summary, and run history.
 
 ## Quick Start
 

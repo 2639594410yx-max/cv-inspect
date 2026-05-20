@@ -54,6 +54,9 @@ QML button
 The QML workbench keeps image analysis off the UI thread. `InspectionController`
 starts a `QtConcurrent` job, tracks it with `QFutureWatcher`, and applies the
 finished result back on the GUI thread so large images do not freeze controls.
+The same controller owns desktop-facing runtime choices such as profile and
+vision backend, then passes them into `DefectInspector` before the background
+job starts.
 
 ## Evaluation Flow
 
