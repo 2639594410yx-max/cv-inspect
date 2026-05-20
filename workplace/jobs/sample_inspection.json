@@ -5,6 +5,7 @@
   "profile": "balanced",
   "debug": true,
   "recursive": true,
+  "manifest_file": "workplace/artifacts/sample_inspection/manifest.json",
   "log_file": "workplace/reports/run_inspection_job.log",
   "log_level": "debug",
   "log_max_bytes": 1048576,

@@ -3,6 +3,7 @@
 #include "cvdi/DefectInspector.hpp"
 #include "cvdi/Logger.hpp"
 #include "cvdi/ReportWriter.hpp"
+#include "cvdi/Version.hpp"
 
 #include <opencv2/imgcodecs.hpp>
 
@@ -10,7 +11,9 @@
 #include <chrono>
 #include <cstdint>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -91,6 +94,63 @@ cvdi::LoggerOptions makeLoggerOptions(const SimpleJsonConfig& job) {
     return options;
 }
 
+std::string escapeJson(const std::string& value) {
+    std::string escaped;
+    for (char ch : value) {
+        switch (ch) {
+        case '\\':
+            escaped += "\\\\";
+            break;
+        case '"':
+            escaped += "\\\"";
+            break;
+        case '\n':
+            escaped += "\\n";
+            break;
+        case '\r':
+            escaped += "\\r";
+            break;
+        case '\t':
+            escaped += "\\t";
+            break;
+        default:
+            escaped += ch;
+            break;
+        }
+    }
+    return escaped;
+}
+
+void writeManifest(const std::filesystem::path& path,
+                   const SimpleJsonConfig& job,
+                   const std::filesystem::path& input,
+                   const std::filesystem::path& output,
+                   const std::string& profile,
+                   std::size_t imageCount,
+                   std::size_t defectCount,
+                   long long elapsedMs) {
+    if (!path.parent_path().empty()) {
+        std::filesystem::create_directories(path.parent_path());
+    }
+    std::ofstream out(path);
+    if (!out) {
+        throw std::runtime_error("Failed to write manifest: " + path.string());
+    }
+
+    out << "{\n"
+        << "  \"project\": \"cv-inspect\",\n"
+        << "  \"version\": \"" << escapeJson(cvdi::kProjectVersion) << "\",\n"
+        << "  \"git_sha\": \"" << escapeJson(cvdi::kGitSha) << "\",\n"
+        << "  \"job\": \"" << escapeJson(job.stringValue("name", "inspection-job")) << "\",\n"
+        << "  \"input\": \"" << escapeJson(input.string()) << "\",\n"
+        << "  \"output\": \"" << escapeJson(output.string()) << "\",\n"
+        << "  \"profile\": \"" << escapeJson(profile) << "\",\n"
+        << "  \"images\": " << imageCount << ",\n"
+        << "  \"defects\": " << defectCount << ",\n"
+        << "  \"elapsed_ms\": " << elapsedMs << "\n"
+        << "}\n";
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -105,6 +165,8 @@ int main(int argc, char** argv) {
         const std::string profile = job.stringValue("profile", "balanced");
         const bool recursive = job.boolValue("recursive", true);
         const bool debug = job.boolValue("debug", false);
+        const std::filesystem::path manifest =
+            job.stringValue("manifest_file", (output / "manifest.json").string());
         cvdi::Logger logger(makeLoggerOptions(job));
 
         std::filesystem::create_directories(output);
@@ -138,6 +200,8 @@ int main(int argc, char** argv) {
         for (const auto& result : results) {
             defects += result.defects.size();
         }
+        writeManifest(manifest, job, input, output, profile, results.size(), defects, elapsedMs);
+        logger.info("Manifest written to " + manifest.string());
 
         std::cout << "job=" << job.stringValue("name", "inspection-job") << '\n'
                   << "profile=" << profile << '\n'

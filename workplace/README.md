@@ -40,3 +40,15 @@ Common logging fields:
 `log_level` accepts `debug`, `info`, `warning`, and `error`. When the log file
 reaches `log_max_bytes`, the runner rotates it to `<name>.log.1` and starts a
 fresh file.
+
+Job runs also write a machine-readable manifest. Set `manifest_file` to control
+the path:
+
+```json
+{
+  "manifest_file": "workplace/artifacts/sample_inspection/manifest.json"
+}
+```
+
+The manifest records project version, git SHA, input/output paths, profile,
+image count, defect count, and elapsed milliseconds.
