@@ -7,6 +7,7 @@ BusyOverlay 1.0 BusyOverlay.qml
 PrimaryButton 1.0 PrimaryButton.qml
 MetricTile 1.0 MetricTile.qml
 InsightBanner 1.0 InsightBanner.qml
+InspectionLens 1.0 InspectionLens.qml
 RailItem 1.0 RailItem.qml
 DefectCard 1.0 DefectCard.qml
 StageStep 1.0 StageStep.qml

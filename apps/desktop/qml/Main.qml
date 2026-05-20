@@ -375,6 +375,20 @@ ApplicationWindow {
                                 detail: "OpenCV segmentation and report generation are running in the background."
                                 accent: theme.cyan
                             }
+
+                            InspectionLens {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.bottom: parent.bottom
+                                visible: inspectionController.outputPath.length > 0 && !inspectionController.busy
+                                defectCount: inspectionController.defectCount
+                                throughput: inspectionController.throughput
+                                rows: inspectionController.defectRows
+                                accent: inspectionController.defectCount > 0 ? theme.red : theme.green
+                                ink: theme.ink
+                                muted: theme.muted
+                                line: theme.previewLine
+                            }
                         }
                     }
                 }
