@@ -110,7 +110,7 @@ ApplicationWindow {
 
                         AppPanel {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 224
+                            Layout.preferredHeight: 236
                             panelColor: theme.panel
                             borderColor: theme.line
 
@@ -126,19 +126,25 @@ ApplicationWindow {
                                 }
 
                                 Label { text: "Profile"; color: theme.muted; font.pixelSize: 12 }
-                                ComboBox {
-                                    model: ["sensitive", "balanced", "strict"]
-                                    currentIndex: model.indexOf(inspectionController.profile)
+                                SegmentSelector {
+                                    options: ["sensitive", "balanced", "strict"]
+                                    currentValue: inspectionController.profile
+                                    accent: theme.cyan
+                                    ink: theme.ink
+                                    muted: theme.muted
                                     Layout.fillWidth: true
-                                    onActivated: inspectionController.profile = currentText
+                                    onSelected: function(value) { inspectionController.profile = value }
                                 }
 
                                 Label { text: "Vision backend"; color: theme.muted; font.pixelSize: 12 }
-                                ComboBox {
-                                    model: ["opencv", "halcon"]
-                                    currentIndex: model.indexOf(inspectionController.backend)
+                                SegmentSelector {
+                                    options: ["opencv", "halcon"]
+                                    currentValue: inspectionController.backend
+                                    accent: inspectionController.backend === "halcon" ? theme.amber : theme.blue
+                                    ink: theme.ink
+                                    muted: theme.muted
                                     Layout.fillWidth: true
-                                    onActivated: inspectionController.backend = currentText
+                                    onSelected: function(value) { inspectionController.backend = value }
                                 }
 
                                 Label {

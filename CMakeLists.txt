@@ -102,6 +102,7 @@ if(Qt6_FOUND)
             apps/desktop/qml/Components/RailItem.qml
             apps/desktop/qml/Components/DefectCard.qml
             apps/desktop/qml/Components/StageStep.qml
+            apps/desktop/qml/Components/SegmentSelector.qml
             apps/desktop/qml/Components/StatusPill.qml
             apps/desktop/qml/Components/HistoryList.qml
             apps/desktop/qml/Components/WorkspaceRail.qml

@@ -9,6 +9,7 @@ MetricTile 1.0 MetricTile.qml
 RailItem 1.0 RailItem.qml
 DefectCard 1.0 DefectCard.qml
 StageStep 1.0 StageStep.qml
+SegmentSelector 1.0 SegmentSelector.qml
 StatusPill 1.0 StatusPill.qml
 HistoryList 1.0 HistoryList.qml
 WorkspaceRail 1.0 WorkspaceRail.qml
