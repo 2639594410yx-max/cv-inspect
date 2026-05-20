@@ -226,7 +226,7 @@ ApplicationWindow {
                                     StatusPill {
                                         label: "RECENT"
                                         value: inspectionController.historyRows.length
-                                        accentColor: theme.cyan
+                                        accent: theme.cyan
                                     }
                                 }
 
