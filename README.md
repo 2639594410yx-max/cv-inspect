@@ -267,21 +267,22 @@ cv-inspect/
     DefectInspector.hpp
     ReportWriter.hpp
   src/
-    app_qml/
+    Algorithm/DefectFeatures.cpp
+    DefectInspector.cpp
+    ReportWriter.cpp
+    main.cpp
+  apps/
+    desktop/
       InspectionController.cpp
       InspectionController.hpp
       main.cpp
       qml/
         Main.qml
         Components/
-    Algorithm/DefectFeatures.cpp
-    DefectInspector.cpp
-    ReportWriter.cpp
-    main.cpp
-  apps/cli/
-    generate_sample.cpp
-    evaluate_defects.cpp
-    run_inspection_job.cpp
+    cli/
+      generate_sample.cpp
+      evaluate_defects.cpp
+      run_inspection_job.cpp
   evaluation/
     sample_annotations.csv
   workplace/

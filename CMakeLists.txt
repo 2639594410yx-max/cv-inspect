@@ -60,11 +60,11 @@ if(Qt6_FOUND)
     endif()
 
     qt_add_executable(defect_inspector_qml
-        src/app_qml/main.cpp
-        src/app_qml/InspectionController.cpp
+        apps/desktop/main.cpp
+        apps/desktop/InspectionController.cpp
     )
 
-    target_include_directories(defect_inspector_qml PRIVATE src/app_qml)
+    target_include_directories(defect_inspector_qml PRIVATE apps/desktop)
     target_link_libraries(defect_inspector_qml
         PRIVATE
             cvdi_core
@@ -73,7 +73,7 @@ if(Qt6_FOUND)
             Qt6::Qml
     )
 
-    set_source_files_properties(src/app_qml/qml/Components/AppTheme.qml
+    set_source_files_properties(apps/desktop/qml/Components/AppTheme.qml
         PROPERTIES
             QT_QML_SINGLETON_TYPE TRUE
     )
@@ -82,22 +82,22 @@ if(Qt6_FOUND)
         URI CvDefectInspector
         VERSION 1.0
         QML_FILES
-            src/app_qml/qml/Main.qml
-            src/app_qml/qml/Components/AppTheme.qml
-            src/app_qml/qml/Components/AppPanel.qml
-            src/app_qml/qml/Components/WorkbenchHeader.qml
-            src/app_qml/qml/Components/EmptyState.qml
-            src/app_qml/qml/Components/BusyOverlay.qml
-            src/app_qml/qml/Components/PrimaryButton.qml
-            src/app_qml/qml/Components/MetricTile.qml
-            src/app_qml/qml/Components/RailItem.qml
-            src/app_qml/qml/Components/DefectCard.qml
-            src/app_qml/qml/Components/StageStep.qml
-            src/app_qml/qml/Components/StatusPill.qml
-            src/app_qml/qml/Components/HistoryList.qml
-            src/app_qml/qml/Components/WorkspaceRail.qml
-            src/app_qml/qml/Components/PreviewFrame.qml
-            src/app_qml/qml/Components/SectionHeader.qml
+            apps/desktop/qml/Main.qml
+            apps/desktop/qml/Components/AppTheme.qml
+            apps/desktop/qml/Components/AppPanel.qml
+            apps/desktop/qml/Components/WorkbenchHeader.qml
+            apps/desktop/qml/Components/EmptyState.qml
+            apps/desktop/qml/Components/BusyOverlay.qml
+            apps/desktop/qml/Components/PrimaryButton.qml
+            apps/desktop/qml/Components/MetricTile.qml
+            apps/desktop/qml/Components/RailItem.qml
+            apps/desktop/qml/Components/DefectCard.qml
+            apps/desktop/qml/Components/StageStep.qml
+            apps/desktop/qml/Components/StatusPill.qml
+            apps/desktop/qml/Components/HistoryList.qml
+            apps/desktop/qml/Components/WorkspaceRail.qml
+            apps/desktop/qml/Components/PreviewFrame.qml
+            apps/desktop/qml/Components/SectionHeader.qml
     )
 
     include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/DeployQt.cmake)

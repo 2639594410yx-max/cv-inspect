@@ -21,7 +21,7 @@ defect_inspector_qml
   Qt/QML desktop workbench
   InspectionController     C++ ViewModel exposed to QML
 
-src/app_qml/qml/Components
+apps/desktop/qml/Components
   AppTheme          shared color and workbench tokens
   WorkbenchHeader   reusable top command/status bar
   EmptyState        polished no-data and waiting states
