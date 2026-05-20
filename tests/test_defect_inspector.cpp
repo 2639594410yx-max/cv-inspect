@@ -1,12 +1,15 @@
 #include "cvdi/DefectInspector.hpp"
+#include "cvdi/Logger.hpp"
 #include "cvdi/Profile.hpp"
 #include "cvdi/ReportWriter.hpp"
 
 #include <opencv2/imgproc.hpp>
 
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace {
@@ -32,6 +35,11 @@ bool containsType(const std::vector<cvdi::Defect>& defects, cvdi::DefectType typ
     return std::any_of(defects.begin(), defects.end(), [&](const cvdi::Defect& defect) {
         return defect.type == type;
     });
+}
+
+std::string readText(const std::filesystem::path& path) {
+    std::ifstream in(path);
+    return {std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
 }
 
 } // namespace
@@ -75,6 +83,29 @@ int main() {
         cvdi::ReportWriter::writeJson(testOut / "defects.json", {result});
         require(std::filesystem::exists(testOut / "defects.csv"), "CSV report was not written");
         require(std::filesystem::exists(testOut / "defects.json"), "JSON report was not written");
+
+        const auto logPath = testOut / "logs" / "cvdi.log";
+        cvdi::LoggerOptions options;
+        options.logPath = logPath;
+        options.component = "test";
+        options.minLevel = cvdi::LogLevel::Warning;
+        options.maxFileBytes = 96;
+        options.consoleEnabled = false;
+        cvdi::Logger logger(options);
+        logger.debug("hidden debug");
+        logger.info("hidden info");
+        logger.warning("visible warning");
+        logger.error("visible error");
+        logger.error("trigger rotation with a deliberately long error message");
+
+        require(std::filesystem::exists(logPath), "log file was not written");
+        require(std::filesystem::exists(logPath.string() + ".1"), "rotated log file was not written");
+        const auto activeLog = readText(logPath);
+        const auto rotatedLog = readText(logPath.string() + ".1");
+        require((activeLog + rotatedLog).find("[test]") != std::string::npos, "log component missing");
+        require((activeLog + rotatedLog).find("visible warning") != std::string::npos, "warning missing");
+        require((activeLog + rotatedLog).find("visible error") != std::string::npos, "error missing");
+        require((activeLog + rotatedLog).find("hidden info") == std::string::npos, "log level filter failed");
 
         std::cout << "cvdi_tests passed\n";
         return 0;

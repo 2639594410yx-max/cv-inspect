@@ -70,6 +70,14 @@ workplace/jobs/*.json
   -> workplace/reports/run_inspection_job.log
 ```
 
+## Logging
+
+`Logger` is a small shared runtime component used by CLI and workplace runners.
+It supports level filtering, millisecond timestamps, component tags, console
+and file sinks, thread-safe writes, per-line flushing, and size-based single-file
+rotation (`app.log` -> `app.log.1`). This keeps long batch inspections
+diagnosable without adding a third-party dependency to the sample project.
+
 ## QML Design System
 
 ```text
