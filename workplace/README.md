@@ -25,3 +25,18 @@ The `run_inspection_job` executable reads JSON job files from `workplace/jobs`.
 ```
 
 This keeps demos reproducible and avoids hard-coded command lines.
+
+Common logging fields:
+
+```json
+{
+  "log_file": "workplace/reports/run_inspection_job.log",
+  "log_level": "info",
+  "log_max_bytes": 1048576,
+  "log_console": true
+}
+```
+
+`log_level` accepts `debug`, `info`, `warning`, and `error`. When the log file
+reaches `log_max_bytes`, the runner rotates it to `<name>.log.1` and starts a
+fresh file.

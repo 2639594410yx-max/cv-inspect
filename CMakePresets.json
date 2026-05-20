@@ -14,7 +14,7 @@
         "CMAKE_CXX_COMPILER": "cl",
         "OpenCV_DIR": "D:/code/sln/3rdparty/opencv/4.12.0",
         "Qt6_DIR": "C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6",
-        "CMAKE_CL_SHOWINCLUDES_PREFIX": "注意: 包含文件:"
+        "CMAKE_CL_SHOWINCLUDES_PREFIX": "注意: 包含文件:  "
       },
       "environment": {
         "PATH": "C:/Qt/6.9.1/msvc2022_64/bin;D:/code/sln/3rdparty/opencv/4.12.0/Windows/bin/release;$penv{PATH}"

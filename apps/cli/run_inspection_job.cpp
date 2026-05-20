@@ -8,9 +8,11 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdint>
 #include <filesystem>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace {
@@ -62,6 +64,33 @@ void applyProfile(cvdi::InspectorConfig& config, const std::string& profile) {
     }
 }
 
+cvdi::LogLevel parseLogLevel(std::string value) {
+    std::transform(value.begin(), value.end(), value.begin(), [](unsigned char ch) {
+        return static_cast<char>(std::tolower(ch));
+    });
+    if (value == "debug") {
+        return cvdi::LogLevel::Debug;
+    }
+    if (value == "warning" || value == "warn") {
+        return cvdi::LogLevel::Warning;
+    }
+    if (value == "error") {
+        return cvdi::LogLevel::Error;
+    }
+    return cvdi::LogLevel::Info;
+}
+
+cvdi::LoggerOptions makeLoggerOptions(const SimpleJsonConfig& job) {
+    cvdi::LoggerOptions options;
+    options.logPath = job.stringValue("log_file", "workplace/reports/run_inspection_job.log");
+    options.component = job.stringValue("name", "inspection-job");
+    options.minLevel = parseLogLevel(job.stringValue("log_level", "info"));
+    options.maxFileBytes = static_cast<std::uintmax_t>(
+        std::max(0.0, job.numberValue("log_max_bytes", 1024.0 * 1024.0)));
+    options.consoleEnabled = job.boolValue("log_console", true);
+    return options;
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -76,10 +105,11 @@ int main(int argc, char** argv) {
         const std::string profile = job.stringValue("profile", "balanced");
         const bool recursive = job.boolValue("recursive", true);
         const bool debug = job.boolValue("debug", false);
-        cvdi::Logger logger("workplace/reports/run_inspection_job.log");
+        cvdi::Logger logger(makeLoggerOptions(job));
 
         std::filesystem::create_directories(output);
         logger.info("Starting inspection job: " + job.stringValue("name", "inspection-job"));
+        logger.debug("Input=" + input.string() + ", output=" + output.string() + ", profile=" + profile);
 
         cvdi::InspectorConfig config;
         applyProfile(config, profile);
