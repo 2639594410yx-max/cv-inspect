@@ -8,7 +8,7 @@ outputs and generated reports are ignored.
 
 Tracked:
 
-- `src/`, `include/`, `tools/`, `tests/`
+- `src/`, `include/`, `apps/cli/`, `tests/`
 - `src/app_qml/qml/` for the Qt Quick desktop UI
 - `cmake/`, `CMakeLists.txt`, `CMakePresets.json`
 - `.vscode/` task, launch, and settings templates

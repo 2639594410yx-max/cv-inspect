@@ -278,7 +278,7 @@ cv-inspect/
     DefectInspector.cpp
     ReportWriter.cpp
     main.cpp
-  tools/
+  apps/cli/
     generate_sample.cpp
     evaluate_defects.cpp
     run_inspection_job.cpp

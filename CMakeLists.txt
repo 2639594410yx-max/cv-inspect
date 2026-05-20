@@ -41,13 +41,13 @@ target_link_libraries(cvdi_core PUBLIC ${OpenCV_LIBS})
 add_executable(defect_inspector src/main.cpp)
 target_link_libraries(defect_inspector PRIVATE cvdi_core)
 
-add_executable(generate_sample tools/generate_sample.cpp)
+add_executable(generate_sample apps/cli/generate_sample.cpp)
 target_link_libraries(generate_sample PRIVATE ${OpenCV_LIBS})
 
-add_executable(evaluate_defects tools/evaluate_defects.cpp)
+add_executable(evaluate_defects apps/cli/evaluate_defects.cpp)
 target_link_libraries(evaluate_defects PRIVATE cvdi_core)
 
-add_executable(run_inspection_job tools/run_inspection_job.cpp)
+add_executable(run_inspection_job apps/cli/run_inspection_job.cpp)
 target_link_libraries(run_inspection_job PRIVATE cvdi_core)
 
 add_executable(cvdi_tests tests/test_defect_inspector.cpp)
