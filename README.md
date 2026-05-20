@@ -76,6 +76,19 @@ If OpenCV is installed in a custom location, pass `OpenCV_DIR`:
 cmake -S . -B build -DOpenCV_DIR=/path/to/opencv
 ```
 
+You can also set dependency paths through environment variables before using a
+preset:
+
+```powershell
+$env:OpenCV_DIR='D:\path\to\opencv'
+$env:Qt6_DIR='C:\Qt\6.9.1\msvc2022_64\lib\cmake\Qt6'
+cmake --workflow --preset windows-debug
+```
+
+`OpenCV_DIR` must point to the directory containing `OpenCVConfig.cmake`. Qt is
+optional: if `Qt6_DIR` is missing, the command-line tools still build and the
+QML desktop target is skipped.
+
 ## VS Code
 
 This repository includes `.vscode` settings for CMake + Ninja. Open the project
