@@ -28,7 +28,7 @@ macro(cvdi_find_dependencies)
             "  cmake --preset windows-debug -DOpenCV_DIR=D:/path/to/opencv\n"
             "or set the OpenCV_DIR environment variable before configuring.\n"
             "The previous default used by this project was:\n"
-            "  D:/code/sln/3rdparty/opencv/4.12.0")
+            "  D:/code/sln/3rdparty/opencv/4.12.0/build")
     endif()
 
     message(STATUS "Found OpenCV ${OpenCV_VERSION} in ${OpenCV_DIR}")

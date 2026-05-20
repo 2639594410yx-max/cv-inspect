@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path "$PSScriptRoot\..\.."
-$opencvBin = "D:\code\sln\3rdparty\opencv\4.12.0\Windows\bin\release"
+$opencvBin = "D:\code\sln\3rdparty\opencv\4.12.0\build\x64\vc16\bin"
 $env:Path = "$opencvBin;$env:Path"
 
 Push-Location $root

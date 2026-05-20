@@ -144,7 +144,7 @@ set_tests_properties(cvdi_cli_doctor PROPERTIES
 if(WIN32)
     set_tests_properties(cvdi_tests cvdi_cli_doctor PROPERTIES
         ENVIRONMENT_MODIFICATION
-            "PATH=path_list_prepend:D:/code/sln/3rdparty/opencv/4.12.0/Windows/bin/release"
+            "PATH=path_list_prepend:D:/code/sln/3rdparty/opencv/4.12.0/build/x64/vc16/bin"
     )
 endif()
 

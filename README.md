@@ -68,7 +68,7 @@ Requirements:
 - Optional: HALCON SDK for a future industrial backend adapter
 
 ```bash
-cmake -S . -B build -G Ninja -DOpenCV_DIR=D:/code/sln/3rdparty/opencv/4.12.0 -DQt6_DIR=C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6 -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja -DOpenCV_DIR=D:/code/sln/3rdparty/opencv/4.12.0/build -DQt6_DIR=C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6 -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j 8
 ```
 
@@ -135,7 +135,7 @@ cmake --build build --target defect_inspector_qml -j 8
 Run with Qt and OpenCV DLL paths available:
 
 ```powershell
-$env:Path='C:\Qt\6.9.1\msvc2022_64\bin;D:\code\sln\3rdparty\opencv\4.12.0\Windows\bin\release;' + $env:Path
+$env:Path='C:\Qt\6.9.1\msvc2022_64\bin;D:\code\sln\3rdparty\opencv\4.12.0\build\x64\vc16\bin;' + $env:Path
 .\build\defect_inspector_qml.exe
 ```
 
