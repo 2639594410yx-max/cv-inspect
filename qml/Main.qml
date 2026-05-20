@@ -111,11 +111,10 @@ ApplicationWindow {
                                 anchors.margins: 16
                                 spacing: 10
 
-                                Label {
-                                    text: "Input"
-                                    color: theme.ink
-                                    font.pixelSize: 16
-                                    font.bold: true
+                                SectionHeader {
+                                    title: "Input"
+                                    ink: theme.ink
+                                    muted: theme.muted
                                 }
 
                                 ComboBox {
@@ -148,11 +147,10 @@ ApplicationWindow {
                                 anchors.margins: 16
                                 spacing: 10
 
-                                Label {
-                                    text: "Inspection Pipeline"
-                                    color: theme.ink
-                                    font.pixelSize: 16
-                                    font.bold: true
+                                SectionHeader {
+                                    title: "Inspection Pipeline"
+                                    ink: theme.ink
+                                    muted: theme.muted
                                 }
 
                                 StageStep {
@@ -257,11 +255,10 @@ ApplicationWindow {
                                 anchors.margins: 16
                                 spacing: 10
 
-                                Label {
-                                    text: "Defect Details"
-                                    color: theme.ink
-                                    font.pixelSize: 16
-                                    font.bold: true
+                                SectionHeader {
+                                    title: "Defect Details"
+                                    ink: theme.ink
+                                    muted: theme.muted
                                 }
 
                                 ScrollView {
@@ -306,20 +303,11 @@ ApplicationWindow {
                         anchors.margins: 16
                         spacing: 12
 
-                        RowLayout {
-                            Layout.fillWidth: true
-                            Label {
-                                text: "Annotated Result"
-                                color: theme.ink
-                                font.pixelSize: 16
-                                font.bold: true
-                                Layout.fillWidth: true
-                            }
-                            Label {
-                                text: inspectionController.outputPath.length > 0 ? "output_qml" : "waiting"
-                                color: theme.muted
-                                font.pixelSize: 12
-                            }
+                        SectionHeader {
+                            title: "Annotated Result"
+                            detail: inspectionController.outputPath.length > 0 ? "output_qml" : "waiting"
+                            ink: theme.ink
+                            muted: theme.muted
                         }
 
                         PreviewFrame {

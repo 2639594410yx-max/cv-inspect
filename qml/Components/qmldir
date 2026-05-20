@@ -13,3 +13,4 @@ StatusPill 1.0 StatusPill.qml
 HistoryList 1.0 HistoryList.qml
 WorkspaceRail 1.0 WorkspaceRail.qml
 PreviewFrame 1.0 PreviewFrame.qml
+SectionHeader 1.0 SectionHeader.qml
