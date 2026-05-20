@@ -126,6 +126,7 @@ void writeManifest(const std::filesystem::path& path,
                    const std::filesystem::path& input,
                    const std::filesystem::path& output,
                    const std::string& profile,
+                   const std::string& backend,
                    std::size_t imageCount,
                    std::size_t defectCount,
                    long long elapsedMs) {
@@ -145,6 +146,7 @@ void writeManifest(const std::filesystem::path& path,
         << "  \"input\": \"" << escapeJson(input.string()) << "\",\n"
         << "  \"output\": \"" << escapeJson(output.string()) << "\",\n"
         << "  \"profile\": \"" << escapeJson(profile) << "\",\n"
+        << "  \"backend\": \"" << escapeJson(backend) << "\",\n"
         << "  \"images\": " << imageCount << ",\n"
         << "  \"defects\": " << defectCount << ",\n"
         << "  \"elapsed_ms\": " << elapsedMs << "\n"
@@ -163,6 +165,7 @@ int main(int argc, char** argv) {
         const std::filesystem::path input = job.stringValue("input", "samples");
         const std::filesystem::path output = job.stringValue("output", "workplace/artifacts/job_output");
         const std::string profile = job.stringValue("profile", "balanced");
+        const std::string backend = job.stringValue("backend", "opencv");
         const bool recursive = job.boolValue("recursive", true);
         const bool debug = job.boolValue("debug", false);
         const std::filesystem::path manifest =
@@ -171,14 +174,16 @@ int main(int argc, char** argv) {
 
         std::filesystem::create_directories(output);
         logger.info("Starting inspection job: " + job.stringValue("name", "inspection-job"));
-        logger.debug("Input=" + input.string() + ", output=" + output.string() + ", profile=" + profile);
+        logger.debug("Input=" + input.string() + ", output=" + output.string() + ", profile=" + profile +
+                     ", backend=" + backend);
 
         cvdi::InspectorConfig config;
         applyProfile(config, profile);
+        const cvdi::VisionBackendKind backendKind = cvdi::visionBackendKindFromString(backend);
         config.debug = debug;
         config.debugDir = output / "debug";
 
-        cvdi::DefectInspector inspector(config);
+        cvdi::DefectInspector inspector(config, backendKind);
         std::vector<cvdi::InspectionResult> results;
         const auto started = std::chrono::steady_clock::now();
 
@@ -200,11 +205,13 @@ int main(int argc, char** argv) {
         for (const auto& result : results) {
             defects += result.defects.size();
         }
-        writeManifest(manifest, job, input, output, profile, results.size(), defects, elapsedMs);
+        writeManifest(manifest, job, input, output, profile, cvdi::toString(backendKind),
+                      results.size(), defects, elapsedMs);
         logger.info("Manifest written to " + manifest.string());
 
         std::cout << "job=" << job.stringValue("name", "inspection-job") << '\n'
                   << "profile=" << profile << '\n'
+                  << "backend=" << cvdi::toString(backendKind) << '\n'
                   << "images=" << results.size() << '\n'
                   << "defects=" << defects << '\n'
                   << "elapsed_ms=" << elapsedMs << '\n'

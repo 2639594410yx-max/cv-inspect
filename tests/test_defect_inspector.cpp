@@ -5,6 +5,7 @@
 
 #include <opencv2/imgproc.hpp>
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -56,6 +57,14 @@ int main() {
         require(cvdi::profileByName("sensitive").config.minArea <
                     cvdi::profileByName("strict").config.minArea,
                 "profile sensitivity ordering is invalid");
+        require(cvdi::visionBackendKindFromString("opencv") == cvdi::VisionBackendKind::OpenCv,
+                "opencv backend parsing failed");
+        require(cvdi::visionBackendKindFromString("cv") == cvdi::VisionBackendKind::OpenCv,
+                "cv backend alias parsing failed");
+        require(cvdi::visionBackendKindFromString("halcon") == cvdi::VisionBackendKind::Halcon,
+                "halcon backend parsing failed");
+        require(cvdi::toString(cvdi::VisionBackendKind::OpenCv) == "opencv",
+                "opencv backend string conversion failed");
 
         cvdi::DefectInspector inspector(config);
         const cv::Mat image = makeSyntheticDefectImage();

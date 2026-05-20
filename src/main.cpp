@@ -23,6 +23,7 @@ struct CliOptions {
     std::filesystem::path input;
     std::filesystem::path outputDir = "output";
     std::string profile = "balanced";
+    std::string backend = "opencv";
     double minArea = -1.0;
     double minContrast = -1.0;
     bool recursive = false;
@@ -41,6 +42,7 @@ void printUsage() {
         << "  --input <path>         Input image or directory.\n"
         << "  --output <dir>         Output directory. Default: output\n"
         << "  --profile <name>       sensitive, balanced, or strict. Default: balanced\n"
+        << "  --backend <name>       opencv or halcon. Default: opencv\n"
         << "  --min-area <pixels>    Override profile minimum region area.\n"
         << "  --min-contrast <val>   Override profile minimum local contrast.\n"
         << "  --recursive            Recursively scan input directories.\n"
@@ -67,6 +69,8 @@ CliOptions parseArgs(int argc, char** argv) {
             options.outputDir = requireValue(arg);
         } else if (arg == "--profile") {
             options.profile = requireValue(arg);
+        } else if (arg == "--backend") {
+            options.backend = requireValue(arg);
         } else if (arg == "--min-area") {
             options.minArea = std::stod(requireValue(arg));
         } else if (arg == "--min-contrast") {
@@ -261,6 +265,7 @@ int main(int argc, char** argv) {
 
         cvdi::InspectorConfig config;
         applyProfile(config, options.profile);
+        const cvdi::VisionBackendKind backendKind = cvdi::visionBackendKindFromString(options.backend);
         if (options.minArea >= 0.0) {
             config.minArea = options.minArea;
         }
@@ -270,7 +275,7 @@ int main(int argc, char** argv) {
         config.debug = options.debug;
         config.debugDir = options.outputDir / "debug";
 
-        cvdi::DefectInspector inspector(config);
+        cvdi::DefectInspector inspector(config, backendKind);
         std::vector<cvdi::InspectionResult> results;
         const auto imagePaths = collectImages(options.input, options.recursive);
         if (imagePaths.empty()) {

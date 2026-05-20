@@ -3,6 +3,7 @@
   "input": "samples",
   "output": "workplace/artifacts/sample_inspection",
   "profile": "balanced",
+  "backend": "opencv",
   "debug": true,
   "recursive": true,
   "manifest_file": "workplace/artifacts/sample_inspection/manifest.json",

@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.16)
 
 project(cv_inspect VERSION 0.1.0 LANGUAGES CXX)
 
+option(CVDI_ENABLE_HALCON "Enable the optional HALCON vision backend adapter" OFF)
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,7 +25,9 @@ configure_file(
 add_library(cvdi_core
     src/Algorithm/DefectFeatures.cpp
     src/DefectInspector.cpp
+    src/HalconVisionBackend.cpp
     src/Logger.cpp
+    src/OpenCvVisionBackend.cpp
     src/Profile.cpp
     src/ReportWriter.cpp
 )
@@ -36,6 +40,12 @@ target_include_directories(cvdi_core
 )
 
 target_link_libraries(cvdi_core PUBLIC ${OpenCV_LIBS})
+if(CVDI_ENABLE_HALCON)
+    target_compile_definitions(cvdi_core PUBLIC CVDI_ENABLE_HALCON=1)
+    message(STATUS "CVDI_ENABLE_HALCON=ON: building with HALCON backend extension points")
+else()
+    target_compile_definitions(cvdi_core PUBLIC CVDI_ENABLE_HALCON=0)
+endif()
 
 add_executable(defect_inspector src/main.cpp)
 target_link_libraries(defect_inspector PRIVATE cvdi_core)

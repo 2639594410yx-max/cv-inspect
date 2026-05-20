@@ -4,7 +4,10 @@
 
 ```text
 cvdi_core
-  DefectInspector          image pipeline orchestration
+  DefectInspector          backend facade and inspection result contract
+  VisionBackend            pluggable industrial vision backend interface
+  OpenCvVisionBackend      default explainable OpenCV implementation
+  HalconVisionBackend      optional HALCON SDK adapter extension point
   Profile                  built-in inspection profiles shared by CLI and QML
   Algorithm/DefectFeatures contour feature extraction and scoring
   ReportWriter             CSV/JSON reporting
@@ -39,6 +42,8 @@ QML button
   -> QtConcurrent background job
   -> Profile::profileByName()
   -> DefectInspector::inspectFile()
+  -> VisionBackend
+  -> OpenCvVisionBackend
   -> buildDefectMask()
   -> extractDefects()
   -> Algorithm/DefectFeatures
@@ -58,6 +63,25 @@ annotations.csv
   -> DefectInspector
   -> IoU/type matching
   -> precision / recall / F1
+```
+
+## Vision Backend Strategy
+
+`DefectInspector` is intentionally a facade. The UI, CLI, workplace runner,
+reports, logs, and evaluation tooling depend on the stable inspection result
+contract instead of depending on one concrete vision library directly.
+
+The default backend is `OpenCvVisionBackend`, which keeps the public GitHub
+project easy to build and demo. `HalconVisionBackend` is kept as an optional
+adapter boundary for future industrial deployments where a HALCON SDK license
+is available. This lets the project discuss HALCON-ready architecture without
+making HALCON a hard dependency for every developer or CI machine.
+
+```text
+DefectInspector
+  -> VisionBackend
+      -> OpenCvVisionBackend     default, buildable, explainable pipeline
+      -> HalconVisionBackend     optional SDK adapter boundary
 ```
 
 ## Workplace Flow
@@ -94,6 +118,7 @@ for panels, buttons, status pills, empty states, and repeated result rows.
 
 - The algorithm layer is testable without launching a GUI.
 - The CLI and QML app share the same inspection core.
+- OpenCV/HALCON selection is isolated behind `VisionBackend`, so an industrial SDK can be introduced without rewriting UI, reports, logging, or workplace jobs.
 - Built-in profiles live in one core module, so desktop and batch runs use identical thresholds.
 - Long-running inspections execute in the background while QML stays responsive.
 - QML stays focused on layout composition instead of duplicated styling.

@@ -3,10 +3,13 @@
 #include <opencv2/core.hpp>
 
 #include <filesystem>
+#include <memory>
 #include <string>
 #include <vector>
 
 namespace cvdi {
+
+class VisionBackend;
 
 enum class DefectType {
     Scratch,
@@ -48,20 +51,26 @@ struct InspectionResult {
     cv::Mat annotatedImage;
 };
 
+enum class VisionBackendKind {
+    OpenCv,
+    Halcon
+};
+
+VisionBackendKind visionBackendKindFromString(const std::string& value);
+std::string toString(VisionBackendKind backendKind);
+
 class DefectInspector {
 public:
     explicit DefectInspector(InspectorConfig config = {});
+    DefectInspector(InspectorConfig config, VisionBackendKind backendKind);
+    ~DefectInspector();
 
     InspectionResult inspectFile(const std::filesystem::path& imagePath) const;
     InspectionResult inspectImage(const cv::Mat& image, const std::filesystem::path& imagePath = {}) const;
 
 private:
     InspectorConfig config_;
-
-    cv::Mat buildDefectMask(const cv::Mat& gray, const std::filesystem::path& debugStem) const;
-    std::vector<Defect> extractDefects(const cv::Mat& gray, const cv::Mat& mask) const;
-    cv::Mat annotate(const cv::Mat& image, const std::vector<Defect>& defects) const;
-    DefectType classify(const cv::Rect& box, double area, const cv::Size& imageSize) const;
+    std::unique_ptr<VisionBackend> backend_;
 };
 
 std::string toString(DefectType type);

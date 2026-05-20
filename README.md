@@ -13,6 +13,7 @@ sample generation, annotated output images, and CSV/JSON reports.
 
 - Single-image and batch directory inspection
 - Defect detection with classic OpenCV image processing
+- Pluggable vision backend design with OpenCV default and HALCON-ready extension point
 - Scratch, spot, edge-chip, and unknown anomaly labels
 - Annotated output images with bounding boxes and scores
 - CSV and JSON report generation
@@ -64,6 +65,7 @@ Requirements:
 - CMake 3.16+
 - OpenCV 4.x
 - Optional: Qt 6.9+ for the QML desktop frontend
+- Optional: HALCON SDK for a future industrial backend adapter
 
 ```bash
 cmake -S . -B build -G Ninja -DOpenCV_DIR=D:/code/sln/3rdparty/opencv/4.12.0 -DQt6_DIR=C:/Qt/6.9.1/msvc2022_64/lib/cmake/Qt6 -DCMAKE_BUILD_TYPE=Release
@@ -88,6 +90,18 @@ cmake --workflow --preset windows-debug
 `OpenCV_DIR` must point to the directory containing `OpenCVConfig.cmake`. Qt is
 optional: if `Qt6_DIR` is missing, the command-line tools still build and the
 QML desktop target is skipped.
+
+HALCON is intentionally optional. The public project defaults to OpenCV so the
+sample can build on normal developer machines and CI. To experiment with the
+HALCON extension boundary after installing the SDK, configure with:
+
+```bash
+cmake --preset windows-debug -DCVDI_ENABLE_HALCON=ON
+```
+
+The current `HalconVisionBackend` is an adapter placeholder. Real deployment
+code should implement that backend against the licensed HALCON SDK while
+leaving the CLI, QML workbench, reports, logs, and workplace jobs unchanged.
 
 ## VS Code
 
@@ -168,6 +182,7 @@ Options:
   --input <path>         Input image or directory.
   --output <dir>         Output directory. Default: output
   --profile <name>       sensitive, balanced, or strict. Default: balanced
+  --backend <name>       opencv or halcon. Default: opencv
   --min-area <pixels>    Override profile minimum region area.
   --min-contrast <val>   Override profile minimum local contrast.
   --recursive            Recursively scan input directories.
@@ -278,10 +293,14 @@ cv-inspect/
   include/cvdi/
     Algorithm/DefectFeatures.hpp
     DefectInspector.hpp
+    HalconBackend.hpp
     ReportWriter.hpp
+    VisionBackend.hpp
   src/
     Algorithm/DefectFeatures.cpp
     DefectInspector.cpp
+    HalconVisionBackend.cpp
+    OpenCvVisionBackend.cpp
     ReportWriter.cpp
     main.cpp
   apps/
