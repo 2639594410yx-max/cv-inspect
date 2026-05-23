@@ -210,7 +210,7 @@ ApplicationWindow {
                         MetricTile {
                             title: "DEFECT COUNT"
                             value: inspectionController.defectCount.toString()
-                            detail: inspectionController.defectSummary()
+                            detail: inspectionController.defectSummary
                             accent: inspectionController.defectCount > 0 ? theme.red : theme.green
                             ink: theme.ink
                             muted: theme.muted

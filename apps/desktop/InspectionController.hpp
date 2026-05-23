@@ -31,6 +31,7 @@ class InspectionController : public QObject {
     Q_PROPERTY(QString status READ status NOTIFY statusChanged)
     Q_PROPERTY(QString buildInfo READ buildInfo CONSTANT)
     Q_PROPERTY(int defectCount READ defectCount NOTIFY resultChanged)
+    Q_PROPERTY(QString defectSummary READ defectSummary NOTIFY resultChanged)
     Q_PROPERTY(double throughput READ throughput NOTIFY resultChanged)
     Q_PROPERTY(QStringList defectRows READ defectRows NOTIFY resultChanged)
     Q_PROPERTY(QStringList historyRows READ historyRows NOTIFY historyChanged)
