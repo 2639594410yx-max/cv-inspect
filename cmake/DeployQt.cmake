@@ -8,7 +8,7 @@ function(cvdi_add_qt_deploy_target target_name)
 
     add_custom_target(deploy_${target_name}
         COMMAND "${_qt_bin_dir}/windeployqt.exe"
-            --qmldir "${CMAKE_CURRENT_SOURCE_DIR}/qml"
+            --qmldir "${CMAKE_CURRENT_SOURCE_DIR}/apps/desktop/qml"
             "$<TARGET_FILE:${target_name}>"
         DEPENDS ${target_name}
         COMMENT "Deploying Qt runtime for ${target_name}"

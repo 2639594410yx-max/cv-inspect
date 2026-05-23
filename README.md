@@ -19,6 +19,15 @@ and likely interview questions.
 .\workplace\scripts\run_interview_demo.ps1
 ```
 
+To build a portable Windows demo ZIP with the Qt runtime and sample assets:
+
+```powershell
+.\workplace\scripts\package_demo.ps1 -Preset windows-release
+```
+
+The script auto-loads the MSVC x64 build environment and accepts `-QtBin` /
+`-OpenCvBin` overrides when dependencies are installed in different locations.
+
 ## Features
 
 - Single-image and batch directory inspection
