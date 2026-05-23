@@ -3,15 +3,15 @@
 ## Local Build
 
 ```powershell
-cmake --preset windows-qt-opencv
-cmake --build --preset windows-qt-opencv
-ctest --preset windows-qt-opencv
+cmake --preset windows-debug
+cmake --build --preset windows-debug
+ctest --preset windows-debug
 ```
 
 ## Qt Runtime Deployment
 
 ```powershell
-cmake --build build_vscode --target deploy_defect_inspector_qml
+cmake --build --preset windows-debug --target deploy_defect_inspector_qml
 ```
 
 The deploy target runs `windeployqt` with the project QML directory.

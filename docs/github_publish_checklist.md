@@ -3,9 +3,9 @@
 ## Before First Commit
 
 - Confirm `build*`, `output*`, `deploy`, and `dist` are not tracked.
-- Run `cmake --preset windows-qt-opencv`.
-- Run `cmake --build --preset windows-qt-opencv`.
-- Run `ctest --preset windows-qt-opencv`.
+- Run `cmake --preset windows-debug`.
+- Run `cmake --build --preset windows-debug`.
+- Run `ctest --preset windows-debug`.
 - Run sample inspection and evaluation.
 - Add screenshots into `docs/images/`.
 

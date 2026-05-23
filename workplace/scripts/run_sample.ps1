@@ -3,18 +3,20 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$root = Resolve-Path "$PSScriptRoot\..\.."
+$root = (Resolve-Path "$PSScriptRoot\..\..").Path
+$buildDir = Join-Path $root "build\vs2022-windows-debug"
 $opencvBin = "D:\code\sln\3rdparty\opencv\4.12.0\build\x64\vc16\bin"
 $env:Path = "$opencvBin;$env:Path"
 
 Push-Location $root
 try {
-    cmake --build --preset windows-qt-opencv
-    .\build_vscode\generate_sample.exe samples
+    cmake --preset windows-debug
+    cmake --build --preset windows-debug --target cvdi_cli
+    & (Join-Path $buildDir "generate_sample.exe") samples
     if ($Profile -eq "balanced") {
-        .\build_vscode\run_inspection_job.exe --job workplace\jobs\sample_inspection.json
+        & (Join-Path $buildDir "run_inspection_job.exe") --job workplace\jobs\sample_inspection.json
     } else {
-        .\build_vscode\defect_inspector.exe --input samples --output workplace\artifacts\sample_inspection --debug --recursive --profile $Profile
+        & (Join-Path $buildDir "defect_inspector.exe") --input samples --output workplace\artifacts\sample_inspection --debug --recursive --profile $Profile
     }
 }
 finally {

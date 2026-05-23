@@ -3,15 +3,15 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    readonly property color background: "#e8eef6"
-    readonly property color ink: "#172033"
-    readonly property color muted: "#647187"
-    readonly property color panel: "#fbfdff"
-    readonly property color line: "#cbd6e6"
-    readonly property color rail: "#0b1220"
-    readonly property color preview: "#0b1220"
-    readonly property color previewTop: "#111827"
-    readonly property color previewLine: "#263247"
+    readonly property color background: "#eef3f8"
+    readonly property color ink: "#152033"
+    readonly property color muted: "#66758a"
+    readonly property color panel: "#ffffff"
+    readonly property color line: "#d5deeb"
+    readonly property color rail: "#101726"
+    readonly property color preview: "#0d1321"
+    readonly property color previewTop: "#151f32"
+    readonly property color previewLine: "#2c3950"
 
     readonly property color blue: "#255fd8"
     readonly property color cyan: "#0f8aa6"
@@ -21,6 +21,6 @@ QtObject {
     readonly property color paleBlue: "#dcecff"
     readonly property color paleGreen: "#d9f5e8"
     readonly property color ghost: "#9aa8ba"
-    readonly property color softPanel: "#f5f8fc"
-    readonly property color shadow: "#b8c4d6"
+    readonly property color softPanel: "#f7f9fc"
+    readonly property color shadow: "#b7c2d4"
 }

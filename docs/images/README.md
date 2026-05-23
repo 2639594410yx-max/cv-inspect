@@ -1,9 +1,7 @@
 # Screenshots
 
-Place project screenshots here before publishing the GitHub README.
+README screenshots for the desktop and CLI demo.
 
-Suggested files:
+Current files:
 
-- `qml-workbench.png`
-- `annotated-result.png`
-- `evaluation-output.png`
+- `qml-workbench.png`: Qt/QML inspection workbench launched with `--demo`.

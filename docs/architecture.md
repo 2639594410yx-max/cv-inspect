@@ -34,6 +34,10 @@ apps/desktop/qml/Components
 The core library has no Qt dependency. The Qt app depends on the core library
 and exposes inspection state through `InspectionController`.
 
+Source layout mirrors that boundary: public contracts live in `include/cvdi/`,
+core implementations live in `src/core/`, CLI entry points live in `apps/cli/`,
+and Qt-only code lives in `apps/desktop/`.
+
 ## Runtime Flow
 
 ```text

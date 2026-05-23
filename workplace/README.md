@@ -21,7 +21,7 @@ the `.gitkeep` placeholders.
 The `run_inspection_job` executable reads JSON job files from `workplace/jobs`.
 
 ```powershell
-.\build_vscode\run_inspection_job.exe --job workplace\jobs\sample_inspection.json
+.\build\vs2022-windows-debug\run_inspection_job.exe --job workplace\jobs\sample_inspection.json
 ```
 
 This keeps demos reproducible and avoids hard-coded command lines.

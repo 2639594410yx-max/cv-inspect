@@ -14,12 +14,23 @@ Item {
     signal selected(string value)
 
     implicitHeight: 42
+    opacity: enabled ? 1.0 : 0.62
 
     Rectangle {
         anchors.fill: parent
         radius: 8
-        color: "#eef3f9"
-        border.color: "#d7e1ee"
+        color: "#eef3f8"
+        border.color: "#d4deeb"
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: 1
+            height: 1
+            color: "#ffffff"
+            opacity: 0.82
+        }
     }
 
     RowLayout {
@@ -37,7 +48,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: 6
-                color: active ? root.accent : mouseArea.containsMouse ? "#f8fbff" : "transparent"
+                color: active ? root.accent : mouseArea.containsMouse ? "#ffffff" : "transparent"
                 border.color: active ? Qt.lighter(root.accent, 1.20) : "transparent"
 
                 Label {
@@ -46,11 +57,15 @@ Item {
                     color: segment.active ? "white" : root.ink
                     font.pixelSize: 12
                     font.bold: segment.active
+                    elide: Text.ElideRight
+                    width: parent.width - 8
+                    horizontalAlignment: Text.AlignHCenter
                 }
 
                 MouseArea {
                     id: mouseArea
                     anchors.fill: parent
+                    enabled: root.enabled
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: root.selected(String(modelData))

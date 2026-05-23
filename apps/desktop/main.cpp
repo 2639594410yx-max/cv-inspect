@@ -3,6 +3,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QTimer>
 
 int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
@@ -10,6 +11,7 @@ int main(int argc, char* argv[]) {
     app.setApplicationName("CV Inspect");
 
     InspectionController controller;
+    const bool demoMode = app.arguments().contains("--demo");
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("inspectionController", &controller);
@@ -17,6 +19,12 @@ int main(int argc, char* argv[]) {
 
     if (engine.rootObjects().isEmpty()) {
         return 1;
+    }
+    if (demoMode) {
+        QTimer::singleShot(250, &controller, [&controller]() {
+            controller.setInputPath("samples/sample_1.png");
+            controller.inspect();
+        });
     }
     return app.exec();
 }

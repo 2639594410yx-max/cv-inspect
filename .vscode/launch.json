@@ -18,7 +18,7 @@
       "environment": [
         {
           "name": "PATH",
-          "value": "D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+          "value": "D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\build\\x64\\vc16\\bin;${env:PATH}"
         }
       ],
       "preLaunchTask": "CMake: build"
@@ -33,7 +33,7 @@
       "environment": [
         {
           "name": "PATH",
-          "value": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+          "value": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\build\\x64\\vc16\\bin;${env:PATH}"
         }
       ],
       "preLaunchTask": "CMake: build"

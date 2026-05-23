@@ -45,7 +45,7 @@
       "command": ".\\build\\vs2022-windows-debug\\defect_inspector_qml.exe",
       "options": {
         "env": {
-          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\build\\x64\\vc16\\bin;${env:PATH}"
         }
       },
       "dependsOn": "CMake: build",
@@ -89,7 +89,7 @@
       ],
       "options": {
         "env": {
-          "PATH": "D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+          "PATH": "D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\build\\x64\\vc16\\bin;${env:PATH}"
         }
       },
       "dependsOn": "CMake: build",
@@ -109,7 +109,7 @@
       ],
       "options": {
         "env": {
-          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\build\\x64\\vc16\\bin;${env:PATH}"
         }
       },
       "dependsOn": "CMake: build",
@@ -125,7 +125,7 @@
       ],
       "options": {
         "env": {
-          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\Windows\\bin\\release;${env:PATH}"
+          "PATH": "C:\\Qt\\6.9.1\\msvc2022_64\\bin;D:\\code\\sln\\3rdparty\\opencv\\4.12.0\\build\\x64\\vc16\\bin;${env:PATH}"
         }
       },
       "dependsOn": "CMake: build",

@@ -31,8 +31,7 @@ C++/OpenCV Industrial Defect Detection Toolkit
 
 ## Possible Extensions
 
-- Add unit tests for geometry classification and report generation.
-- Add Precision/Recall evaluation on a labeled sample dataset.
+- Add a larger labeled industrial sample set with per-defect confusion analysis.
 - Add ONNX Runtime inference for learned defect classification.
-- Add a small Qt or web UI for production-style inspection review.
-- Add GitHub Actions CI after the repository is pushed.
+- Add camera input and deployment packaging for a production-style inspection station.
+- Add HALCON SDK implementation behind the existing backend interface.

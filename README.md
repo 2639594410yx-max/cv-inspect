@@ -9,6 +9,16 @@ The project is designed as a resume-ready computer vision project: it includes a
 modular CMake structure, a command-line pipeline, debug visualization, synthetic
 sample generation, annotated output images, and CSV/JSON reports.
 
+## Interview Demo
+
+For a short live walkthrough, use [docs/demo_walkthrough.md](docs/demo_walkthrough.md).
+It covers the 30-second pitch, build commands, files to open, artifacts to show,
+and likely interview questions.
+
+```powershell
+.\workplace\scripts\run_interview_demo.ps1
+```
+
 ## Features
 
 - Single-image and batch directory inspection
@@ -236,6 +246,14 @@ ctest --preset windows-debug
 cpack --preset windows-debug
 ```
 
+Useful framework targets and options:
+
+```bash
+cmake --build --preset windows-debug --target cvdi_cli
+cmake --build --preset windows-debug --target cvdi_desktop
+cmake --preset windows-debug -DCVDI_BUILD_DESKTOP=OFF -DCVDI_BUILD_TESTS=ON
+```
+
 The Windows presets target the local Qt/OpenCV paths used by the VS Code
 workspace and expect the Visual Studio 2022 x64 kit. `windows-debug` is optimized
 for day-to-day CMake Tools use, while `windows-release` is intended for
@@ -299,13 +317,19 @@ cv-inspect/
     ReportWriter.hpp
     VisionBackend.hpp
   src/
-    Algorithm/DefectFeatures.cpp
-    DefectInspector.cpp
-    HalconVisionBackend.cpp
-    OpenCvVisionBackend.cpp
-    ReportWriter.cpp
-    main.cpp
+    core/
+      Algorithm/DefectFeatures.cpp
+      DefectInspector.cpp
+      HalconVisionBackend.cpp
+      OpenCvVisionBackend.cpp
+      Profile.cpp
+      ReportWriter.cpp
   apps/
+    cli/
+      defect_inspector_main.cpp
+      generate_sample.cpp
+      evaluate_defects.cpp
+      run_inspection_job.cpp
     desktop/
       InspectionController.cpp
       InspectionController.hpp
@@ -313,10 +337,6 @@ cv-inspect/
       qml/
         Main.qml
         Components/
-    cli/
-      generate_sample.cpp
-      evaluate_defects.cpp
-      run_inspection_job.cpp
   evaluation/
     sample_annotations.csv
   workplace/

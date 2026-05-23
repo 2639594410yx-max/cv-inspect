@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 3.16)
 project(cv_inspect VERSION 0.1.0 LANGUAGES CXX)
 
 option(CVDI_ENABLE_HALCON "Enable the optional HALCON vision backend adapter" OFF)
+option(CVDI_BUILD_DESKTOP "Build the Qt/QML desktop frontend when Qt is available" ON)
+option(CVDI_BUILD_TESTS "Build tests and register CTest entries" ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
@@ -23,14 +25,15 @@ configure_file(
 )
 
 add_library(cvdi_core
-    src/Algorithm/DefectFeatures.cpp
-    src/DefectInspector.cpp
-    src/HalconVisionBackend.cpp
-    src/Logger.cpp
-    src/OpenCvVisionBackend.cpp
-    src/Profile.cpp
-    src/ReportWriter.cpp
+    src/core/Algorithm/DefectFeatures.cpp
+    src/core/DefectInspector.cpp
+    src/core/HalconVisionBackend.cpp
+    src/core/Logger.cpp
+    src/core/OpenCvVisionBackend.cpp
+    src/core/Profile.cpp
+    src/core/ReportWriter.cpp
 )
+add_library(cvdi::core ALIAS cvdi_core)
 
 target_include_directories(cvdi_core
     PUBLIC
@@ -47,22 +50,32 @@ else()
     target_compile_definitions(cvdi_core PUBLIC CVDI_ENABLE_HALCON=0)
 endif()
 
-add_executable(defect_inspector src/main.cpp)
-target_link_libraries(defect_inspector PRIVATE cvdi_core)
+add_executable(defect_inspector apps/cli/defect_inspector_main.cpp)
+target_link_libraries(defect_inspector PRIVATE cvdi::core)
 
 add_executable(generate_sample apps/cli/generate_sample.cpp)
 target_link_libraries(generate_sample PRIVATE ${OpenCV_LIBS})
 
 add_executable(evaluate_defects apps/cli/evaluate_defects.cpp)
-target_link_libraries(evaluate_defects PRIVATE cvdi_core)
+target_link_libraries(evaluate_defects PRIVATE cvdi::core)
 
 add_executable(run_inspection_job apps/cli/run_inspection_job.cpp)
-target_link_libraries(run_inspection_job PRIVATE cvdi_core)
+target_link_libraries(run_inspection_job PRIVATE cvdi::core)
 
-add_executable(cvdi_tests tests/test_defect_inspector.cpp)
-target_link_libraries(cvdi_tests PRIVATE cvdi_core)
+add_custom_target(cvdi_cli
+    DEPENDS
+        defect_inspector
+        generate_sample
+        evaluate_defects
+        run_inspection_job
+)
 
-if(Qt6_FOUND)
+if(CVDI_BUILD_TESTS)
+    add_executable(cvdi_tests tests/test_defect_inspector.cpp)
+    target_link_libraries(cvdi_tests PRIVATE cvdi::core)
+endif()
+
+if(CVDI_BUILD_DESKTOP AND Qt6_FOUND)
     qt_standard_project_setup(REQUIRES 6.5)
     if(COMMAND qt_policy)
         qt_policy(SET QTP0004 NEW)
@@ -76,7 +89,7 @@ if(Qt6_FOUND)
     target_include_directories(defect_inspector_qml PRIVATE apps/desktop)
     target_link_libraries(defect_inspector_qml
         PRIVATE
-            cvdi_core
+            cvdi::core
             Qt6::Concurrent
             Qt6::Quick
             Qt6::Qml
@@ -114,6 +127,9 @@ if(Qt6_FOUND)
 
     include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/DeployQt.cmake)
     cvdi_add_qt_deploy_target(defect_inspector_qml)
+    add_custom_target(cvdi_desktop DEPENDS defect_inspector_qml)
+elseif(NOT CVDI_BUILD_DESKTOP)
+    message(STATUS "CVDI_BUILD_DESKTOP=OFF, skipping defect_inspector_qml")
 else()
     message(STATUS "Qt6 Quick/Qml not found, skipping defect_inspector_qml")
 endif()
@@ -138,17 +154,19 @@ set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${PROJECT_VERSION}-${CMAKE_SY
 set(CPACK_GENERATOR "ZIP")
 include(CPack)
 
-enable_testing()
-add_test(NAME cvdi_tests COMMAND cvdi_tests)
-add_test(NAME cvdi_cli_doctor COMMAND defect_inspector --doctor)
-set_tests_properties(cvdi_cli_doctor PROPERTIES
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-)
-if(WIN32)
-    set_tests_properties(cvdi_tests cvdi_cli_doctor PROPERTIES
-        ENVIRONMENT_MODIFICATION
-            "PATH=path_list_prepend:D:/code/sln/3rdparty/opencv/4.12.0/build/x64/vc16/bin"
+if(CVDI_BUILD_TESTS)
+    enable_testing()
+    add_test(NAME cvdi_tests COMMAND cvdi_tests)
+    add_test(NAME cvdi_cli_doctor COMMAND defect_inspector --doctor)
+    set_tests_properties(cvdi_cli_doctor PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     )
+    if(WIN32)
+        set_tests_properties(cvdi_tests cvdi_cli_doctor PROPERTIES
+            ENVIRONMENT_MODIFICATION
+                "PATH=path_list_prepend:D:/code/sln/3rdparty/opencv/4.12.0/build/x64/vc16/bin"
+        )
+    endif()
 endif()
 
 cvdi_enable_project_warnings(cvdi_core)

@@ -8,7 +8,8 @@ outputs and generated reports are ignored.
 
 Tracked:
 
-- `src/`, `include/`, `apps/cli/`, `tests/`
+- `src/core/` for library implementation, `include/cvdi/` for public headers
+- `apps/cli/` for command-line entry points and job runners
 - `apps/desktop/qml/` for the Qt Quick desktop UI
 - `cmake/`, `CMakeLists.txt`, `CMakePresets.json`
 - `.vscode/` task, launch, and settings templates
@@ -41,8 +42,8 @@ Use concise, outcome-oriented messages:
 
 Before tagging or publishing:
 
-1. Configure with `cmake --preset windows-qt-opencv`.
-2. Build with `cmake --build build_qt_msvc_ninja --config Release`.
+1. Configure with `cmake --preset windows-debug`.
+2. Build with `cmake --build --preset windows-debug`.
 3. Run the sample generation and evaluation scripts from `workplace/scripts`.
 4. Run the QML app and verify the dashboard loads.
 5. Update `docs/release_notes.md` and `docs/resume_pitch.md`.

@@ -7,6 +7,6 @@
   ],
   "settings": {
     "cmake.useCMakePresets": "always",
-    "cmake.configurePreset": "windows-qt-opencv"
+    "cmake.configurePreset": "windows-debug"
   }
 }

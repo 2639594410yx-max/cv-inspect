@@ -15,16 +15,20 @@ Rectangle {
     property color tertiaryText: "#d1fae5"
     property color ghost: "#94a3b8"
 
-    Layout.preferredWidth: 78
+    Layout.preferredWidth: 84
     Layout.fillHeight: true
     color: root.railColor
+    gradient: Gradient {
+        GradientStop { position: 0.0; color: Qt.lighter(root.railColor, 1.16) }
+        GradientStop { position: 1.0; color: root.railColor }
+    }
 
     Rectangle {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 1
-        color: "#243047"
+        color: "#29364d"
     }
 
     ColumnLayout {
@@ -34,8 +38,8 @@ Rectangle {
 
         Rectangle {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 48
-            Layout.preferredHeight: 48
+            Layout.preferredWidth: 50
+            Layout.preferredHeight: 50
             radius: 8
             color: root.accent
             border.color: Qt.rgba(1, 1, 1, 0.18)
@@ -53,7 +57,7 @@ Rectangle {
                 anchors.centerIn: parent
                 text: root.primaryLabel
                 color: "white"
-                font.pixelSize: root.primaryLabel.length > 3 ? 10 : 12
+                font.pixelSize: root.primaryLabel.length > 3 ? 10 : 13
                 font.bold: true
             }
         }
@@ -82,8 +86,8 @@ Rectangle {
             Layout.preferredWidth: 36
             Layout.preferredHeight: 36
             radius: 8
-            color: "#1f2937"
-            border.color: "#334155"
+            color: "#202b3d"
+            border.color: "#39475e"
 
             Text {
                 anchors.centerIn: parent
