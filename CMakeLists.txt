@@ -85,6 +85,9 @@ if(CVDI_BUILD_DESKTOP AND Qt6_FOUND)
         apps/desktop/main.cpp
         apps/desktop/InspectionController.cpp
     )
+    set_target_properties(defect_inspector_qml PROPERTIES
+        WIN32_EXECUTABLE TRUE
+    )
 
     target_include_directories(defect_inspector_qml PRIVATE apps/desktop)
     target_link_libraries(defect_inspector_qml
